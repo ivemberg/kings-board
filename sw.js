@@ -1,5 +1,5 @@
-const VERSION = 'kb-v3';
-const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
+const VERSION = 'kb-v4';
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/avatar.jpg',
   ...['codes', 'missions', 'trophies', 'cheats', 'checklist', 'controls', 'characters', 'properties', 'radio', 'gangs', 'map'].map((f) => `data/${f}.json`)];
 
 self.addEventListener('install', (e) => {
