@@ -671,7 +671,11 @@ function cloudStateText() {
     off: 'Solo su questo dispositivo.',
     sync: 'Sincronizzo…',
     ok: `Salvato su GitHub${S.updatedAt ? ` · ${new Date(S.updatedAt).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}` : ''}.`,
-    err: `Errore di sincronizzazione (${esc(cloud.err)}).${cloud.err === '401' || cloud.err === '404' ? ' Controlla il token.' : ''}`
+    err: `Errore di sincronizzazione (${esc(cloud.err)}). ${{
+      401: 'Token non valido o scaduto: creane uno nuovo.',
+      403: 'Il token non può scrivere: metti Contents su Read and write.',
+      404: `Il token non vede il repo: in Repository access scegli Only select repositories e aggiungi ${CLOUD.repo}.`
+    }[cloud.err] || 'Riprova tra poco.'}`
   }[cloud.status];
 }
 function cloudSchedule() {
