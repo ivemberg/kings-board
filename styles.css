@@ -442,3 +442,48 @@ details.night li { display: flex; align-items: center; gap: 9px; font-size: 14px
 .topbar { padding-top: calc(20px + env(safe-area-inset-top)); padding-bottom: 12px; z-index: 60; }
 .search-wrap { top: calc(73px + env(safe-area-inset-top)); z-index: 59; }
 .brand h1 { filter: none; -webkit-font-smoothing: antialiased; }
+
+/* ===== Tab bar: in-game phone style app tiles ===== */
+.tabbar { height: calc(76px + env(safe-area-inset-bottom)); }
+.tabbar a { gap: 4px; font-size: 10px; letter-spacing: .3px; text-transform: uppercase; font-weight: 700; }
+.tile {
+  position: relative; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--g); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(0, 0, 0, .25), 0 3px 8px rgba(0, 0, 0, .45);
+  filter: saturate(.35) brightness(.7); transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), filter .18s, box-shadow .18s;
+}
+.tile::after { /* glossy top highlight */
+  content: ""; position: absolute; inset: 2px 2px 50% 2px; border-radius: 9px 9px 14px 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0)); pointer-events: none;
+}
+.tile .ti {
+  width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 1.5px 0 rgba(0, 0, 0, .35)); position: relative; z-index: 1;
+}
+.t-home    { --g: linear-gradient(145deg, #ff6aa8, #ff2d7a); --glow: #ff3d9a; }
+.t-storia  { --g: linear-gradient(145deg, #ffb347, #ff6a2b); --glow: #ff8a3d; }
+.t-trofei  { --g: linear-gradient(145deg, #ffe169, #f0a500); --glow: #f5c542; }
+.t-mappa   { --g: linear-gradient(145deg, #4fe3d2, #0f9fb0); --glow: #2de2d0; }
+.t-db      { --g: linear-gradient(145deg, #a684ff, #6b3df5); --glow: #8b5cff; }
+.t-trucchi { --g: linear-gradient(145deg, #5fa8ff, #2463e6); --glow: #4c8dff; }
+.tabbar a.on .tile { filter: none; transform: translateY(-3px) scale(1.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(0, 0, 0, .25), 0 0 18px var(--glow), 0 6px 14px rgba(0, 0, 0, .5); }
+.tabbar a.on span:last-child { color: #fff; text-shadow: 0 0 10px var(--pink); }
+.tabbar a:active .tile { transform: scale(.9); }
+@media (min-width: 900px) { .tabbar { height: 76px; } }
+body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+/* ===== Feel like a native app, not a web page ===== */
+html, body { overscroll-behavior: none; }
+body { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.tabbar, .topbar, .chips, .btn, .chip, .check, .counter, summary, .stat, .neon-card { -webkit-user-select: none; user-select: none; }
+/* iOS zooms into inputs under 16px: keep them at 16 */
+input, select, textarea { font-size: 16px !important; }
+.btn:active, .chip:active, .check:active, .stat:active, .neon-card:active, .row:active { transform: scale(.97); }
+.btn, .chip, .check, .row { transition: transform .12s; }
+@media (display-mode: standalone) {
+  .foot { padding-bottom: 6px; }
+}
+.tabbar { z-index: 61; }
+.tile { filter: saturate(.6) brightness(.78); }
+.tabbar a.on .tile { filter: saturate(1.25) brightness(1.08); }
+.tile { filter: saturate(.4) brightness(.62); }
+.tabbar a.on .tile { transform: translateY(-4px) scale(1.12); }
