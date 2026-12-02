@@ -389,3 +389,21 @@ details.chapter.current { border-color: rgba(255, 61, 154, .55); box-shadow: 0 0
 }
 .search-wrap { position: sticky; }
 .search-results { position: absolute; left: var(--gutter); right: var(--gutter); top: 100%; margin-top: 4px; }
+
+/* Cloud memory + PSN */
+.cloud-pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600; text-decoration: none !important;
+}
+.cloud-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+.cloud-dot[data-s="ok"] { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.cloud-dot[data-s="sync"] { background: var(--orange); box-shadow: 0 0 10px var(--orange); animation: pulse 1s infinite; }
+.cloud-dot[data-s="err"] { background: #ff4d6d; box-shadow: 0 0 10px #ff4d6d; }
+@keyframes pulse { 50% { opacity: .35; } }
+.cloud-row { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.token-row { display: flex; gap: 8px; margin: 10px 0 6px; }
+.token-row input { flex: 1; min-width: 0; }
+.psn-card { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; border-color: rgba(0, 112, 209, .6); background: linear-gradient(135deg, rgba(0, 112, 209, .22), var(--card)); }
+.psn-logo { flex: none; font: 400 18px/1 Anton, Impact, sans-serif; letter-spacing: 1px; padding: 8px 10px; border-radius: 10px; background: #0070d1; color: #fff; }
+.check.psn { cursor: default; background: #0070d1; border-color: #0070d1; box-shadow: 0 0 14px rgba(0, 112, 209, .7); }
+.check.psn svg path { stroke: #fff; }

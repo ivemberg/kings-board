@@ -33,6 +33,7 @@ const ui = { storia: 'main', trofei: 'todo', db: 'characters', dbq: '', openCh: 
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const arr = (x) => (Array.isArray(x) ? x : []);
 
@@ -43,8 +44,10 @@ function loadState() {
   } catch (e) { /* storage unavailable */ }
   return { missions: {}, trophies: {}, checklist: {}, seeded: false };
 }
-function save() {
+function save(touch = true) {
+  if (touch) S.updatedAt = Date.now();
   try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
+  if (touch) cloudSchedule();
 }
 function toast(msg) {
   const t = $('#toast');
@@ -92,6 +95,13 @@ function nextMissions(k = 3) {
   return mainMissions().filter((m) => !S.missions[missionId(m)]).slice(0, k);
 }
 function trophyId(t) { return `t-${slug(t.name)}`; }
+const key = (s) => norm(s).replace(/[^a-z0-9]/g, '');
+function psnFor(t) {
+  if (!PSN?.found) return null;
+  PSN._map ||= new Map(arr(PSN.trophies).map((x) => [key(x.nameEn), x]));
+  return PSN._map.get(key(t.nameEn)) || null;
+}
+const trophyEarned = (t) => !!(S.trophies[trophyId(t)] || psnFor(t)?.earned);
 function trophyList() { return arr(D.trophies); }
 function checklistList() { return arr(D.checklist); }
 const isMoney = (c) => /\(\$\)/.test(c.cat);
@@ -177,7 +187,7 @@ function viewHome() {
   const main = mainMissions();
   const doneMain = main.filter((m) => S.missions[missionId(m)]).length;
   const tro = trophyList();
-  const doneTro = tro.filter((t) => S.trophies[trophyId(t)]).length;
+  const doneTro = tro.filter(trophyEarned).length;
   const cl = checklistList();
   // Weighted by the in-game 100% percentages when present.
   const w = (c) => parseFloat(c.pct) || 0;
@@ -189,7 +199,7 @@ function viewHome() {
   const curList = main.filter((m) => m.chapter === cur);
   const curDone = curList.filter((m) => S.missions[missionId(m)]).length;
   const next = nextMissions(4);
-  const missable = tro.filter((t) => t.missable && !S.trophies[trophyId(t)]);
+  const missable = tro.filter((t) => t.missable && !trophyEarned(t));
 
   return `
   <section class="hero">
@@ -224,15 +234,8 @@ function viewHome() {
     </a>
   </div>
 
-  <h2 class="section-title" style="margin-top:22px">Salvataggio</h2>
-  <div class="card">
-    <p class="muted small" style="margin-top:0">I progressi stanno solo su questo dispositivo. Esporta un backup per spostarli su un altro telefono o browser.</p>
-    <div class="btn-row">
-      <button class="btn" data-act="export">Esporta backup</button>
-      <label class="btn">Importa backup<input type="file" accept="application/json" data-act="import" hidden></label>
-      <button class="btn ghost" data-act="reset">Riparti dal capitolo 3</button>
-    </div>
-  </div>
+  <h2 class="section-title" style="margin-top:22px">Memoria</h2>
+  ${cloudCard()}
   ${foot()}`;
 }
 
@@ -301,13 +304,13 @@ function viewTrofei() {
   const gIcon = { platinum: '♛', gold: '★', silver: '★', bronze: '★' };
   const counts = grades.map((g) => {
     const all = list.filter((t) => t.grade === g);
-    const done = all.filter((t) => S.trophies[trophyId(t)]).length;
+    const done = all.filter(trophyEarned).length;
     return `<div class="card"><div class="num g-${g}">${done}/${all.length}</div><div class="small muted">${gLabel[g]}</div></div>`;
   }).join('');
   const filters = [['todo', 'Da fare'], ['done', 'Ottenuti'], ['missable', 'Mancabili'], ['story', 'Storia'], ['all', 'Tutti']];
   const f = ui.trofei;
   const shown = list.filter((t) => {
-    const on = !!S.trophies[trophyId(t)];
+    const on = trophyEarned(t);
     if (f === 'todo') return !on;
     if (f === 'done') return on;
     if (f === 'missable') return t.missable;
@@ -316,19 +319,23 @@ function viewTrofei() {
   });
   const rows = shown.map((t) => {
     const id = trophyId(t);
-    const on = !!S.trophies[id];
+    const ps = psnFor(t);
+    const on = trophyEarned(t);
+    const name = ps?.nameIt || t.name;
     const tags = [
       `<span class="pill g-${t.grade}">${gLabel[t.grade] || t.grade}</span>`,
       t.missable ? '<span class="pill warn">Mancabile</span>' : '',
       t.story ? `<span class="pill">Storia${t.chapter ? ` · cap. ${t.chapter}` : ''}</span>` : '',
-      t.hidden ? '<span class="pill">Nascosto</span>' : ''
+      t.hidden ? '<span class="pill">Nascosto</span>' : '',
+      ps?.earned ? `<span class="pill ok">PSN${ps.earnedAt ? ` · ${new Date(ps.earnedAt).toLocaleDateString('it-IT')}` : ''}</span>` : '',
+      !ps?.earned && ps?.target ? `<span class="pill teal">${Number(ps.progress) || 0}/${ps.target}</span>` : ''
     ].join('');
     return `
     <div class="row ${on ? 'done' : ''}" id="r-${esc(id)}">
-      ${checkBtn('trophies', id, on, `Segna ${t.name} come ottenuto`)}
-      <span class="tro-ico g-${t.grade}">${t.img ? img(t.img, '', t.name) : gIcon[t.grade] || '★'}</span>
+      ${ps?.earned ? `<span class="check on psn" title="Ottenuto su PSN${ps.earnedAt ? ` il ${new Date(ps.earnedAt).toLocaleDateString('it-IT')}` : ''}">${CHECK_SVG}</span>` : checkBtn('trophies', id, on, `Segna ${name} come ottenuto`)}
+      <span class="tro-ico g-${t.grade}">${ps?.icon ? img(ps.icon, '', name) : t.img ? img(t.img, '', name) : gIcon[t.grade] || '★'}</span>
       <div class="rmain">
-        <div class="rname">${esc(t.name)}${t.nameEn && t.nameEn !== t.name ? ` <span class="en">${esc(t.nameEn)}</span>` : ''}</div>
+        <div class="rname">${esc(name)}${t.nameEn && t.nameEn !== name ? ` <span class="en">${esc(t.nameEn)}</span>` : ''}</div>
         <div class="small" style="margin-top:2px">${esc(t.req)}</div>
         ${t.tip ? `<div class="small muted" style="margin-top:2px">💡 ${esc(t.tip)}</div>` : ''}
         <div class="rsub" style="margin-top:6px">${tags}</div>
@@ -337,7 +344,8 @@ function viewTrofei() {
   }).join('');
   return `
   <h2 class="section-title">Trofei PS5</h2>
-  <p class="section-sub">${list.filter((t) => S.trophies[trophyId(t)]).length} di ${list.length} ottenuti · <a href="${LINKS.trophies}" target="_blank" rel="noopener">guida GTABase ↗</a></p>
+  <p class="section-sub">${list.filter(trophyEarned).length} di ${list.length} ottenuti · <a href="${LINKS.trophies}" target="_blank" rel="noopener">guida GTABase ↗</a></p>
+  ${psnBadge()}
   <div class="tro-counts">${counts}</div>
   <div class="chips">${filters.map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-trofei="${k}">${l}</button>`).join('')}</div>
   <div class="card" style="padding:0"><div class="list" style="border-top:0">${rows || '<div class="empty">Niente qui.</div>'}</div></div>
@@ -512,6 +520,142 @@ function foot() {
   return `<p class="foot">Dati e immagini: <a href="${LINKS.hub}" target="_blank" rel="noopener">GTABase.com</a> · App personale non ufficiale, non affiliata a Rockstar Games.</p>`;
 }
 
+/* ---------- cloud memory (GitHub) + PSN ---------- */
+const CLOUD = { owner: 'ivemberg', repo: 'kings-board-save', branch: 'main' };
+const TOKEN_KEY = 'kingsboard.token';
+let PSN = null;
+let cloud = { status: 'off', sha: null, timer: null, err: '' };
+function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+function setToken(t) { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch (e) { /* storage unavailable */ } }
+const b64dec = (c) => new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\s/g, '')), (ch) => ch.charCodeAt(0)));
+function b64enc(str) {
+  let bin = '';
+  new TextEncoder().encode(str).forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+async function ghFile(path, init = {}) {
+  const r = await fetch(`https://api.github.com/repos/${CLOUD.owner}/${CLOUD.repo}/contents/${path}${init.method ? '' : `?ref=${CLOUD.branch}`}`, {
+    cache: 'no-store',
+    ...init,
+    headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(init.headers || {}) }
+  });
+  if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
+  return r.json();
+}
+function setCloud(status, err = '') {
+  cloud.status = status;
+  cloud.err = err;
+  const dot = $('#cloudDot');
+  if (dot) { dot.dataset.s = status; dot.title = { off: 'Memoria solo locale', sync: 'Sincronizzo…', ok: 'Salvato su GitHub', err: `Errore: ${err}` }[status]; }
+  const box = $('#cloudState');
+  if (box) box.innerHTML = cloudStateText();
+}
+function cloudStateText() {
+  return {
+    off: 'Solo su questo dispositivo.',
+    sync: 'Sincronizzo…',
+    ok: `Salvato su GitHub${S.updatedAt ? ` · ${new Date(S.updatedAt).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}` : ''}.`,
+    err: `Errore di sincronizzazione (${esc(cloud.err)}).${cloud.err === '401' || cloud.err === '404' ? ' Controlla il token.' : ''}`
+  }[cloud.status];
+}
+function cloudSchedule() {
+  if (!getToken()) return;
+  clearTimeout(cloud.timer);
+  setCloud('sync');
+  cloud.timer = setTimeout(cloudPush, 1200);
+}
+async function cloudPush(retry = true) {
+  try {
+    const body = { message: 'Salvataggio King\'s Board', content: b64enc(JSON.stringify(S, null, 1)), branch: CLOUD.branch };
+    if (cloud.sha) body.sha = cloud.sha;
+    const r = await ghFile('progress.json', { method: 'PUT', body: JSON.stringify(body) });
+    cloud.sha = r.content.sha;
+    setCloud('ok');
+  } catch (e) {
+    if (retry && (e.status === 409 || e.status === 422)) {
+      try { cloud.sha = (await ghFile('progress.json')).sha; } catch (e2) { /* keep old sha */ }
+      return cloudPush(false);
+    }
+    setCloud('err', e.message);
+  }
+}
+async function cloudPull() {
+  if (!getToken()) { setCloud('off'); return; }
+  setCloud('sync');
+  try {
+    const [prog, psn] = await Promise.allSettled([ghFile('progress.json'), ghFile('psn.json')]);
+    if (psn.status === 'fulfilled') { PSN = JSON.parse(b64dec(psn.value.content)); applyPsn(); }
+    if (prog.status === 'rejected') throw prog.reason;
+    cloud.sha = prog.value.sha;
+    const remote = JSON.parse(b64dec(prog.value.content));
+    if ((remote.updatedAt || 0) > (S.updatedAt || 0)) {
+      S = { missions: {}, trophies: {}, checklist: {}, ...remote };
+      applyPsn();
+      save(false);
+      setCloud('ok');
+    } else if ((S.updatedAt || 0) > (remote.updatedAt || 0)) {
+      await cloudPush();
+    } else setCloud('ok');
+    rerender();
+  } catch (e) {
+    setCloud('err', e.message);
+    rerender();
+  }
+}
+// Earned story trophies tell us how far the story is: everything before them is done.
+function applyPsn() {
+  if (!PSN?.found || !D.missions) return;
+  const main = mainMissions();
+  let upTo = 0;
+  trophyList().filter((t) => t.story && t.chapter != null && psnFor(t)?.earned).forEach((t) => {
+    let last;
+    if (/ultima missione/i.test(t.req)) last = main.at(-1);
+    else if (/termine il capitolo/i.test(t.req)) last = main.filter((m) => m.chapter <= t.chapter).at(-1);
+    else {
+      const named = (t.req.match(/missione (.+?) nel capitolo/i) || [])[1];
+      last = named && main.find((m) => m.chapter === t.chapter && key(m.name) === key(named));
+      last ||= main.filter((m) => m.chapter < t.chapter).at(-1);
+    }
+    if (last?.n > upTo) upTo = last.n;
+  });
+  let changed = false;
+  main.forEach((m) => {
+    if (m.n <= upTo && !S.missions[missionId(m)]) { S.missions[missionId(m)] = true; changed = true; }
+  });
+  if (changed) { save(); toast('Missioni aggiornate dai trofei PSN'); }
+}
+function psnBadge() {
+  if (!getToken()) return '';
+  if (!PSN) return '<p class="small muted">Trofei PSN: in attesa della prima sincronizzazione.</p>';
+  if (!PSN.found) return `<div class="card small" style="margin-bottom:12px">PSN collegato, ma GTA VI non risulta ancora nel profilo${PSN.updated ? ` (controllo del ${new Date(PSN.updated).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })})` : ''}.</div>`;
+  return `<div class="card psn-card"><span class="psn-logo">PSN</span><div><strong>${PSN.progress ?? 0}% sul tuo account</strong>
+    <div class="small muted">Sincronizzato ${new Date(PSN.updated).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })} · si aggiorna ogni 3 ore</div></div></div>`;
+}
+function cloudCard() {
+  const has = !!getToken();
+  return `
+  <div class="card">
+    <div class="cloud-row"><span class="cloud-dot" data-s="${cloud.status}"></span><span id="cloudState">${cloudStateText()}</span></div>
+    ${has ? `
+      <p class="muted small">Missioni, trofei e checklist si salvano da soli nel repo privato <strong>${CLOUD.repo}</strong>. Apri l'app su un altro dispositivo, inserisci lo stesso token e ritrovi tutto.</p>
+      <div class="btn-row">
+        <button class="btn" data-act="pull">Sincronizza ora</button>
+        <button class="btn ghost" data-act="logout">Scollega questo dispositivo</button>
+      </div>` : `
+      <p class="muted small">Collega GitHub per avere i progressi su tutti i tuoi dispositivi e i trofei presi in automatico dal tuo account PSN. Serve un token che puoi creare solo tu, con accesso al solo repo <strong>${CLOUD.repo}</strong>. Resta salvato solo su questo dispositivo.</p>
+      <div class="token-row">
+        <input class="filter-input" id="tokenInput" type="password" placeholder="Token GitHub (github_pat_…)" autocomplete="off">
+        <button class="btn primary" data-act="login">Collega</button>
+      </div>
+      <a class="small" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crea il token su GitHub ↗</a>`}
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn ghost" data-act="export">Esporta backup</button>
+      <label class="btn ghost">Importa backup<input type="file" accept="application/json" data-act="import" hidden></label>
+      <button class="btn ghost" data-act="reset">Riparti dal capitolo 3</button>
+    </div>
+  </div>`;
+}
+
 /* ---------- router ---------- */
 const VIEWS = { home: viewHome, storia: viewStoria, trofei: viewTrofei, mappa: viewMappa, db: viewDb, trucchi: viewTrucchi };
 function route() {
@@ -556,10 +700,23 @@ document.addEventListener('click', (e) => {
     save();
     rerender();
   } else if (el.dataset.act === 'export') exportState();
+  else if (el.dataset.act === 'login') {
+    const t = $('#tokenInput').value.trim();
+    if (!t) return;
+    setToken(t);
+    cloudPull();
+  } else if (el.dataset.act === 'logout') {
+    setToken('');
+    PSN = null;
+    setCloud('off');
+    rerender();
+  } else if (el.dataset.act === 'pull') cloudPull();
   else if (el.dataset.act === 'reset') {
     if (confirm('Azzerare i progressi e ripartire dall\'inizio del capitolo 3?')) {
       S = { missions: {}, trophies: {}, checklist: {}, seeded: false };
       seed();
+      applyPsn();
+      save();
       rerender();
       toast('Progressi azzerati');
     }
@@ -603,7 +760,6 @@ function importState(file) {
 }
 
 /* ---------- search ---------- */
-const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function searchIndex() {
   const out = [];
   const add = (o) => out.push({ ...o, hay: norm(`${o.kind} ${o.name} ${o.extra || ''} ${o.kw || ''}`) });
@@ -678,6 +834,7 @@ async function boot() {
   }));
   seed();
   IDX = searchIndex();
+  cloudPull();
   window.addEventListener('hashchange', () => { $('#searchResults').hidden = true; window.scrollTo(0, 0); route(); });
   route();
 }
