@@ -409,3 +409,31 @@ details.chapter.current { border-color: rgba(255, 61, 154, .55); box-shadow: 0 0
 .check.psn svg path { stroke: #fff; }
 .crown { padding: 2px; overflow: hidden; }
 .crown img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+
+/* Play time + diary */
+.play-card { margin: 14px 0; border-color: rgba(0, 112, 209, .55); background: linear-gradient(135deg, rgba(0, 112, 209, .2), var(--card) 60%); }
+.play-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.live-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--muted); }
+.live-pill.on { color: var(--ok); border-color: rgba(57, 217, 138, .5); box-shadow: 0 0 16px -4px rgba(57, 217, 138, .7); }
+.play-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.play-stats .num { font: 400 30px/1 Anton, Impact, sans-serif; color: #fff; text-shadow: 0 0 16px rgba(0, 112, 209, .9); }
+.play-stats .num small { font-size: 16px; color: var(--muted); text-shadow: none; }
+.play-stats .num.sm { font-size: 20px; padding-top: 6px; }
+.play-stats .lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-top: 4px; }
+.diary { padding: 6px 14px 12px; }
+details.night { border-bottom: 1px solid rgba(58, 40, 96, .6); }
+details.night:last-of-type { border-bottom: 0; }
+details.night summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 0; }
+details.night summary::-webkit-details-marker { display: none; }
+.night-date { font-weight: 700; text-transform: capitalize; }
+details.night ul { list-style: none; margin: 0 0 12px; padding: 0 0 0 4px; display: grid; gap: 7px; }
+details.night li { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+.tro-dot, .mis-dot { flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; background: var(--card2); border: 1px solid currentColor; }
+.mis-dot { color: var(--ok); }
+.mimg.cover { overflow: hidden; filter: hue-rotate(calc(var(--h) * 1deg)) saturate(1.15); }
+.mimg.cover .scene { opacity: .9; }
+.mimg.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(18, 11, 31, .75)); }
+.mimg.cover .ph {
+  z-index: 2; font-size: 46px; color: #fff; letter-spacing: 2px;
+  text-shadow: 3px 3px 0 #5b1a5e, 0 0 20px rgba(255, 61, 154, .7);
+}

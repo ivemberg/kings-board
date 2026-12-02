@@ -259,6 +259,7 @@ function viewHome() {
     <a class="card stat" href="#mappa"><div class="num">${wTot ? Math.floor((wDone / wTot) * 100) : 0}%</div><div class="lbl">Completamento 100%</div><div class="bar"><span style="width:${wTot ? (wDone / wTot) * 100 : 0}%"></span></div></a>
   </div>
 
+  ${playCard()}
   <h2 class="section-title">Prossime missioni</h2>
   <div class="card" style="padding:0">
     <div class="list" style="border-top:0">${next.length ? next.map((m) => missionRow(m, 'm')).join('') : '<div class="empty">Storia completata. Re di Leonida.</div>'}</div>
@@ -277,9 +278,79 @@ function viewHome() {
     </a>
   </div>
 
+  ${diaryHtml()}
   <h2 class="section-title" style="margin-top:22px">Memoria</h2>
   ${cloudCard()}
   ${foot()}`;
+}
+
+/* ---------- play time + diary ---------- */
+const dtShort = (d) => new Date(d).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });
+function ago(d) {
+  const m = Math.round((Date.now() - new Date(d)) / 60000);
+  if (m < 60) return `${Math.max(m, 1)} min fa`;
+  if (m < 1440) return `${Math.round(m / 60)} ore fa`;
+  const g = Math.round(m / 1440);
+  return g === 1 ? 'ieri' : `${g} giorni fa`;
+}
+function playCard() {
+  const p = PSN?.play;
+  const pr = PSN?.presence;
+  if (!p && !pr) return '';
+  // Presence is only as fresh as the last hourly sync.
+  const fresh = pr && Date.now() - new Date(pr.checkedAt) < 90 * 60000;
+  const status = !pr ? '' : pr.playing && fresh
+    ? '<span class="live-pill on"><span class="cloud-dot" data-s="ok"></span>In gioco su GTA VI</span>'
+    : pr.online && fresh
+      ? `<span class="live-pill"><span class="cloud-dot" data-s="sync"></span>Online${pr.game ? ` · ${esc(pr.game)}` : ''}</span>`
+      : `<span class="live-pill"><span class="cloud-dot"></span>Offline${pr.lastOnline ? ` · visto ${ago(pr.lastOnline)}` : ''}</span>`;
+  const h = p ? Math.floor(p.seconds / 3600) : 0;
+  const mm = p ? Math.round((p.seconds % 3600) / 60) : 0;
+  return `
+  <div class="card play-card">
+    <div class="play-head"><span class="psn-logo">PSN</span>${status}</div>
+    ${p ? `<div class="play-stats">
+      <div><div class="num">${h}<small>h</small> ${mm}<small>m</small></div><div class="lbl">Tempo di gioco</div></div>
+      <div><div class="num">${p.sessions ?? '–'}</div><div class="lbl">Sessioni</div></div>
+      <div><div class="num sm">${p.last ? ago(p.last) : '–'}</div><div class="lbl">Ultima partita</div></div>
+    </div>
+    <div class="small muted">Prima partita ${p.first ? new Date(p.first).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) : '–'} · media ${p.sessions ? Math.round(p.seconds / p.sessions / 60) : 0} min a sessione · aggiornato ${dtShort(PSN.updated)}</div>` : ''}
+  </div>`;
+}
+// A "serata" runs until 6am, so late-night sessions stay with the evening they started in.
+const nightKey = (t) => { const d = new Date(new Date(t).getTime() - 6 * 3600000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function diaryHtml() {
+  const nights = {};
+  const add = (t, item) => { (nights[nightKey(t)] ||= []).push({ t: new Date(t).getTime(), ...item }); };
+  trophyList().forEach((t) => { const ps = psnFor(t); if (ps?.earned && ps.earnedAt) add(ps.earnedAt, { kind: 'tro', grade: t.grade, name: ps.nameIt || t.name }); });
+  const names = {};
+  arr(D.missions?.main).forEach((m) => { names[missionId(m)] = m.name; });
+  arr(D.missions?.strangers).forEach((m) => { names[missionId(m, 's')] = m.name; });
+  arr(D.missions?.activities).forEach((m) => { names[missionId(m, 'a')] = m.name; });
+  Object.entries(S.stamps || {}).forEach(([k, t]) => {
+    const [kind, id] = [k.slice(0, k.indexOf('/')), k.slice(k.indexOf('/') + 1)];
+    if (kind === 'missions' && S.missions[id] && names[id]) add(t, { kind: 'mis', name: names[id] });
+  });
+  const keys = Object.keys(nights).sort().reverse();
+  if (!keys.length) return '';
+  const row = (it) => it.kind === 'tro'
+    ? `<li><span class="tro-dot g-${it.grade}">★</span>${esc(it.name)}<span class="muted small"> · trofeo</span></li>`
+    : `<li><span class="mis-dot">✓</span>${esc(it.name)}</li>`;
+  const block = (k, i) => {
+    const items = nights[k].sort((a, b) => a.t - b.t);
+    const nt = items.filter((x) => x.kind === 'tro').length;
+    const nm = items.length - nt;
+    const label = new Date(`${k}T12:00:00`).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+    return `<details class="night" ${i === 0 ? 'open' : ''}>
+      <summary><span class="night-date">${esc(label)}</span><span class="muted small">${[nm ? `${nm} missioni` : '', nt ? `${nt} trofei` : ''].filter(Boolean).join(' · ')}</span></summary>
+      <ul>${items.map(row).join('')}</ul></details>`;
+  };
+  return `
+  <h2 class="section-title" style="margin-top:22px">Diario delle serate</h2>
+  <p class="section-sub">Ricostruito dai trofei PSN e dalle missioni che spunti.</p>
+  <div class="card diary">${keys.slice(0, ui.diaryAll ? keys.length : 5).map(block).join('')}
+    ${keys.length > 5 ? `<button class="btn ghost" data-act="diary" style="margin-top:8px">${ui.diaryAll ? 'Mostra meno' : `Mostra tutte (${keys.length})`}</button>` : ''}
+  </div>`;
 }
 
 function missionRow(m, prefix) {
@@ -455,7 +526,9 @@ function viewMappa() {
 }
 
 const FACT_SKIP = new Set(['name', 'cat', 'url', 'img', 'note', 'id']);
-const FACT_LABEL = { manufacturer: 'Marca', price: 'Prezzo', topSpeed: 'Vel. max', top_speed: 'Vel. max', speed: 'Vel.', seats: 'Posti', genre: 'Genere', host: 'DJ', dj: 'DJ', type: 'Tipo', location: 'Zona', class: 'Classe', damage: 'Danno', capacity: 'Capienza', income: 'Rendita', affiliation: 'Gruppo', role: 'Ruolo', voice: 'Voce' };
+const FACT_LABEL = { manufacturer: 'Marca', price: 'Prezzo', topSpeed: 'Vel. max', top_speed: 'Vel. max', speed: 'Vel.', seats: 'Posti', genre: 'Genere', host: 'DJ', dj: 'DJ', type: 'Tipo', location: 'Zona', class: 'Classe', damage: 'Danno', capacity: 'Capienza', income: 'Rendita', affiliation: 'Gruppo', role: 'Ruolo', voice: 'Doppiatore', territory: 'Territorio', color: 'Colore' };
+const hue = (s) => ([...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7) % 110) - 55;
+const initials = (s) => String(s || '?').split(/\s+/).filter((w) => /^[A-Za-zÀ-ÿ]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
 function facts(o) {
   return Object.entries(o)
     .filter(([k, v]) => !FACT_SKIP.has(k) && v !== '' && v != null && typeof v !== 'object')
@@ -489,7 +562,7 @@ function viewDb() {
   const list = all.filter((x) => !q || `${x.name} ${x.cat} ${x.note || ''} ${x.manufacturer || ''}`.toLowerCase().includes(q));
   const cards = list.map((x) => `
     <article class="card mcard">
-      <div class="mimg"><span class="ph">${esc((x.name || '?').slice(0, 2))}</span>${img(x.img, '', x.name)}</div>
+      <div class="mimg cover" style="--h:${hue(x.name)}">${sunsetArt('scene')}<span class="ph">${esc(initials(x.name))}</span>${img(x.img, '', x.name)}</div>
       <div class="mbody">
         <div class="mname">${esc(x.name)}</div>
         ${x.cat ? `<div><span class="pill pink">${esc(x.cat)}</span></div>` : ''}
@@ -718,7 +791,7 @@ function psnBadge() {
   if (!PSN) return '<p class="small muted">Trofei PSN: in attesa della prima sincronizzazione.</p>';
   if (!PSN.found) return `<div class="card small" style="margin-bottom:12px">PSN collegato, ma GTA VI non risulta ancora nel profilo${PSN.updated ? ` (controllo del ${new Date(PSN.updated).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })})` : ''}.</div>`;
   return `<div class="card psn-card"><span class="psn-logo">PSN</span><div><strong>${PSN.progress ?? 0}% sul tuo account</strong>
-    <div class="small muted">Sincronizzato ${new Date(PSN.updated).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })} · si aggiorna ogni 3 ore</div></div></div>`;
+    <div class="small muted">Sincronizzato ${new Date(PSN.updated).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })} · si aggiorna ogni ora</div></div></div>`;
 }
 function cloudCard() {
   const has = !!getToken();
@@ -800,6 +873,7 @@ document.addEventListener('click', (e) => {
     setCloud('off');
     rerender();
   } else if (el.dataset.act === 'pull') cloudPull();
+  else if (el.dataset.act === 'diary') { ui.diaryAll = !ui.diaryAll; rerender(); }
   else if (el.dataset.act === 'reset') {
     if (confirm('Azzerare i progressi e ripartire dall\'inizio del capitolo 3?')) {
       const prev = S;
