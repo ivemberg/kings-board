@@ -260,6 +260,7 @@ function viewHome() {
   </div>
 
   ${playCard()}
+  ${claudioHomeCard()}
   <h2 class="section-title">Prossime missioni</h2>
   <div class="card" style="padding:0">
     <div class="list" style="border-top:0">${next.length ? next.map((m) => missionRow(m, 'm')).join('') : '<div class="empty">Storia completata. Re di Leonida.</div>'}</div>
@@ -359,7 +360,8 @@ function missionRow(m, prefix) {
   const sub = [
     prefix === 'm' ? `<span class="pill ${m.optional ? 'teal' : ''}">${m.optional ? 'Opzionale' : esc(chapterLabel(m.chapter))}</span>` : '',
     m.giver ? `<span>${esc(m.giver)}</span>` : '',
-    m.note ? `<span>${esc(m.note)}</span>` : ''
+    m.note ? `<span>${esc(m.note)}</span>` : '',
+    tipPill(tipsAbout(['mission'], m.name))
   ].filter(Boolean).join('');
   return `
   <div class="row ${on ? 'done' : ''}" id="r-${esc(id)}">
@@ -442,7 +444,8 @@ function viewTrofei() {
       t.story ? `<span class="pill">Storia${t.chapter ? ` · cap. ${t.chapter}` : ''}</span>` : '',
       t.hidden ? '<span class="pill">Nascosto</span>' : '',
       ps?.earned ? `<span class="pill ok">PSN${ps.earnedAt ? ` · ${new Date(ps.earnedAt).toLocaleDateString('it-IT')}` : ''}</span>` : '',
-      !ps?.earned && ps?.target ? `<span class="pill teal">${Number(ps.progress) || 0}/${ps.target}</span>` : ''
+      !ps?.earned && ps?.target ? `<span class="pill teal">${Number(ps.progress) || 0}/${ps.target}</span>` : '',
+      tipPill(tipsAbout(['trophy'], t.name, t.nameEn, ps?.nameIt))
     ].join('');
     return `
     <div class="row ${on ? 'done' : ''}" id="r-${esc(id)}">
@@ -568,6 +571,7 @@ function viewDb() {
         ${x.cat ? `<div><span class="pill pink">${esc(x.cat)}</span></div>` : ''}
         <div class="facts">${facts(x)}</div>
         ${x.note ? `<div class="facts">${esc(x.note)}</div>` : ''}
+        ${tipPill(tipsAbout(['character', 'place'], x.name))}
         ${x.url ? `<a class="mlink" href="${esc(x.url)}" target="_blank" rel="noopener">Scheda GTABase ↗</a>` : ''}
       </div>
     </article>`).join('');
@@ -625,6 +629,11 @@ function codesBlock() {
         <div><div class="small muted">${esc(x.type)}</div><h3>${esc(x.name)}</h3></div>
         <div class="code">${esc(x.code)}</div>
       </div>`).join('')}
+    ${arr(KB.tips).filter((t) => t.code).map((t) => `
+      <button class="card code-card tip-code" id="code-${slug(t.id)}" data-tips="${esc(t.id)}">
+        <div><div class="small muted">💡 Dritta di Claudio${t.status ? ` · ${esc(t.status)}` : ''}</div><h3>${esc(t.title)}</h3></div>
+        <div class="code">${esc(t.code)}</div>
+      </button>`).join('')}
   </div>
   <div class="btn-row" style="margin-top:10px">
     ${safe ? `<a class="btn" href="${esc(safe.url)}" target="_blank" rel="noopener">Casseforti sulla mappa${safe.count ? ` (${safe.count})` : ''} ↗</a>` : ''}
@@ -753,6 +762,8 @@ function cloudPull() {
   cloud.etag = null;
   cloud.psnEtag = null;
   psnSync().then(() => cloudSync());
+  kbSync();
+  chatLoad();
 }
 // Live sync: check every few seconds while the app is on screen.
 const LIVE_MS = 6000;
@@ -822,6 +833,342 @@ function cloudCard() {
   </div>`;
 }
 
+/* ---------- Claudio: chat on a GitHub issue, tips in kb.json ---------- */
+// Each message is a comment on the issue labelled "claudio"; a GitHub Action wakes Claude, who replies there.
+const CHAT_LABEL = 'claudio';
+const SEEN_KEY = 'kingsboard.claudioSeen';
+let KB = { tips: [] };
+const chat = { issue: null, comments: [], etag: null, page: 1, err: '', open: false, tab: 'chat', filter: null, sending: false, img: null, blobs: {}, stick: true };
+const ABOUT = { mission: 'Missione', trophy: 'Trofeo', character: 'Personaggio', place: 'Luogo' };
+const isBot = (c) => c.user?.type === 'Bot';
+
+async function ghApi(path, init = {}) {
+  const r = await fetch(`https://api.github.com/repos/${CLOUD.owner}/${CLOUD.repo}/${path}`, {
+    cache: 'no-store',
+    ...init,
+    headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(init.headers || {}) }
+  });
+  if (!r.ok && r.status !== 304) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
+  return r;
+}
+async function kbSync() {
+  if (!getToken()) return;
+  try {
+    const r = await fetchJson('kb.json', 'kbEtag');
+    if (r === undefined || !r.data) return;
+    KB = { tips: arr(r.data.tips) };
+    IDX = searchIndex();
+    rerenderSoon();
+    if (chat.open && chat.tab === 'tips') renderChat();
+  } catch (e) { /* tips are optional */ }
+}
+function tipsAbout(types, ...names) {
+  const ks = names.filter(Boolean).map(key);
+  return arr(KB.tips).filter((t) => arr(t.about).some((a) => types.includes(a.type) && ks.includes(key(a.name))));
+}
+function tipPill(list) {
+  if (!list.length) return '';
+  return `<button class="pill tip-pill" data-tips="${esc(list.map((t) => t.id).join(','))}">💡 ${list.length} ${list.length > 1 ? 'dritte' : 'dritta'}</button>`;
+}
+function embedUrl(u) {
+  let m;
+  if ((m = String(u).match(/youtu\.be\/([\w-]{11})|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)([\w-]{11})/))) return `https://www.youtube-nocookie.com/embed/${m[1] || m[2]}`;
+  if ((m = String(u).match(/tiktok\.com\/@[^/]+\/video\/(\d+)/))) return `https://www.tiktok.com/embed/v2/${m[1]}`;
+  if ((m = String(u).match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/))) return `https://www.instagram.com/reel/${m[1]}/embed`;
+  return null;
+}
+function tipCard(t) {
+  const emb = t.url && embedUrl(t.url);
+  return `
+  <article class="card tip ${chat.filter?.includes(t.id) ? 'hl' : ''}" id="tip-${esc(t.id)}">
+    <div class="tip-head">
+      <img src="icons/claudio.svg" alt="" class="tip-av">
+      <div class="rmain"><div class="tip-title">${esc(t.title)}</div>
+        <div class="small muted">${esc(t.source || 'Claudio')}${t.added ? ` · ${dtShort(t.added)}` : ''}</div></div>
+      ${t.status ? `<span class="pill ${t.status === 'verificato' ? 'ok' : t.status === 'da verificare' ? 'warn' : 'teal'}">${esc(t.status)}</span>` : ''}
+    </div>
+    <p class="tip-text">${esc(t.text)}</p>
+    ${t.code ? `<div class="code">${esc(t.code)}</div>` : ''}
+    ${arr(t.about).length ? `<div class="rsub">${t.about.map((a) => `<span class="pill">${esc(ABOUT[a.type] || '')} · ${esc(a.name)}</span>`).join('')}</div>` : ''}
+    ${/^inbox\/[\w.-]+$/.test(t.img || '') ? `<img class="chat-img" data-gh="${esc(t.img)}" alt="Screenshot">` : ''}
+    ${t.url ? `<div class="btn-row">${emb ? '<button class="btn primary" data-cact="embed">▶ Guarda qui</button>' : ''}<a class="btn ghost" href="${esc(t.url)}" target="_blank" rel="noopener">Apri originale ↗</a></div>` : ''}
+    ${emb ? `<div class="embed" data-embed="${esc(emb)}"></div>` : ''}
+  </article>`;
+}
+function claudioHomeCard() {
+  const tips = arr(KB.tips);
+  const last = tips.slice(-2).reverse();
+  return `
+  <button class="card claudio-card" data-cact="open">
+    <img src="icons/claudio.svg" alt="" class="tip-av lg">
+    <div class="rmain">
+      <div class="eyebrow-s">Claudio</div>
+      <h3>${tips.length ? `${tips.length} ${tips.length > 1 ? 'dritte salvate' : 'dritta salvata'}` : 'Mandami le tue fonti'}</h3>
+      <p class="muted small">${last.length ? last.map((t) => esc(t.title)).join(' · ') : 'TikTok, reel, video, screenshot o domande: li trasformo in dritte sulle missioni giuste.'}</p>
+    </div>
+    <span class="muted">›</span>
+  </button>`;
+}
+
+/* chat data */
+async function chatIssue() {
+  if (chat.issue) return chat.issue;
+  const list = await (await ghApi(`issues?labels=${CHAT_LABEL}&state=all&per_page=1`)).json();
+  if (list[0]) return (chat.issue = list[0].number);
+  const made = await (await ghApi('issues', { method: 'POST', body: JSON.stringify({ title: '💬 Chat con Claudio', labels: [CHAT_LABEL], body: 'Chat di King\'s Board.' }) })).json();
+  return (chat.issue = made.number);
+}
+// Only the newest page of comments is kept: older history lives on GitHub.
+async function chatLoad() {
+  if (!getToken() || chat.loading) return;
+  chat.loading = true;
+  try {
+    const n = await chatIssue();
+    const r = await ghApi(`issues/${n}/comments?per_page=100&page=${chat.page}`, { headers: chat.etag ? { 'If-None-Match': chat.etag } : {} });
+    chat.err = '';
+    if (r.status !== 304) {
+      const last = Number(((r.headers.get('Link') || '').match(/[?&]page=(\d+)>;\s*rel="last"/) || [])[1]);
+      if (last > chat.page) { chat.page = last; chat.etag = null; chat.loading = false; return chatLoad(); }
+      const before = chat.comments.filter(isBot).length;
+      chat.etag = r.headers.get('ETag');
+      chat.comments = await r.json();
+      if (!seenAt()) { try { localStorage.setItem(SEEN_KEY, String(Date.now())); } catch (e) { /* storage unavailable */ } }
+      if (chat.comments.filter(isBot).length > before) { kbSync(); chatSeen(); }
+    }
+  } catch (e) {
+    chat.err = String(e.status || 'rete');
+  } finally {
+    chat.loading = false;
+  }
+  claudioBadge();
+  if (chat.open && chat.tab === 'chat') renderChat();
+}
+function seenAt() { try { return Number(localStorage.getItem(SEEN_KEY)) || 0; } catch (e) { return 0; } }
+function chatSeen() {
+  if (!chat.open || chat.tab !== 'chat') return;
+  try { localStorage.setItem(SEEN_KEY, String(Date.now())); } catch (e) { /* storage unavailable */ }
+}
+function claudioBadge() {
+  const b = $('#claudioBadge');
+  if (!b) return;
+  const n = chat.comments.filter((c) => isBot(c) && new Date(c.created_at).getTime() > seenAt()).length;
+  b.hidden = !n || chat.open;
+  b.textContent = n > 9 ? '9+' : String(n);
+  $('#claudioFab')?.classList.toggle('busy', !!chatPending());
+}
+function chatPending() {
+  const last = chat.comments.at(-1);
+  return last && !isBot(last) ? last : null;
+}
+function chatErrText(code) {
+  return {
+    401: 'Il token GitHub non è valido o è scaduto: ricollegalo nella Memoria in Home.',
+    403: 'Al token GitHub manca un permesso: aggiungi <strong>Issues: Read and write</strong> (e Contents: Read and write) al token su GitHub.',
+    404: `Il token non vede il repo ${CLOUD.repo}.`,
+    rete: 'Sei offline: riprovo appena torna la connessione.'
+  }[code] || `Errore ${esc(code)}: riprova tra poco.`;
+}
+
+/* tiny, safe markdown: escape first, then format */
+function mdInline(t) {
+  return t
+    .replace(/!\[[^\]]*\]\((inbox\/[\w.-]+)\)/g, '<img class="chat-img" data-gh="$1" alt="Screenshot">')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function md(s) {
+  let html = '';
+  let list = false;
+  esc(s).split('\n').forEach((line) => {
+    const li = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+    if (li) { if (!list) { html += '<ul>'; list = true; } html += `<li>${mdInline(li[1])}</li>`; return; }
+    if (list) { html += '</ul>'; list = false; }
+    if (line.trim()) html += `<p>${mdInline(line)}</p>`;
+  });
+  return html + (list ? '</ul>' : '');
+}
+async function ghBlob(path) {
+  if (!chat.blobs[path]) {
+    chat.blobs[path] = ghApi(`contents/${path}?ref=${CLOUD.branch}`, { headers: { Accept: 'application/vnd.github.raw' } })
+      .then((r) => r.blob()).then((b) => URL.createObjectURL(b))
+      .catch((e) => { delete chat.blobs[path]; throw e; });
+  }
+  return chat.blobs[path];
+}
+function hydrateImages(root) {
+  root.querySelectorAll('img[data-gh]:not([src])').forEach((im) => {
+    im.onload = () => { const b = $('#claudioBody'); if (chat.pinned && b?.contains(im)) b.scrollTop = b.scrollHeight; };
+    ghBlob(im.dataset.gh).then((u) => { im.src = u; }).catch(() => { im.replaceWith(Object.assign(document.createElement('span'), { className: 'small muted', textContent: '(screenshot non disponibile)' })); });
+  });
+}
+
+/* chat UI */
+const CLAUDIO_HELLO = 'Ehi, sono **Claudio**. Mandami link a TikTok, reel, video YouTube o articoli, oppure uno screenshot: li trasformo in dritte e le attacco alla missione, al trofeo o al luogo giusto. Puoi anche chiedermi qualsiasi cosa sul gioco.\n\nI video non li posso guardare: se il link non basta, aggiungi una riga o uno screenshot.';
+const CLAUDIO_IDEAS = ['Cosa mi manca per finire il capitolo 3?', 'Quali trofei mancabili ho davanti?', 'Dove trovo i soldi facili adesso?'];
+function bubble(c) {
+  const bot = isBot(c);
+  const when = c.created_at ? `<time>${new Date(c.created_at).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time>` : '';
+  return `<div class="msg ${bot ? 'bot' : 'me'}">${bot ? '<img src="icons/claudio.svg" alt="" class="msg-av">' : ''}<div class="bub">${md(c.body || '')}${when}</div></div>`;
+}
+function renderChat() {
+  const body = $('#claudioBody');
+  if (!body) return;
+  document.querySelectorAll('[data-ctab]').forEach((b) => b.classList.toggle('on', b.dataset.ctab === chat.tab));
+  $('#claudioForm').hidden = chat.tab !== 'chat' || !getToken();
+  const pend = chatPending();
+  const status = $('#claudioStatus');
+  const mins = pend ? (Date.now() - new Date(pend.created_at).getTime()) / 60000 : 0;
+  status.textContent = pend ? (pend.reactions?.eyes ? 'sta scrivendo…' : 'si sta svegliando…') : 'risponde in 1-3 min';
+  if (chat.tab === 'tips') {
+    const tips = arr(KB.tips).slice().reverse();
+    const shown = chat.filter ? tips.filter((t) => chat.filter.includes(t.id)) : tips;
+    body.innerHTML = `
+      ${chat.filter ? `<div class="btn-row" style="margin-bottom:10px"><button class="btn ghost" data-cact="allTips">← Tutte le dritte (${tips.length})</button></div>` : ''}
+      ${shown.map(tipCard).join('') || '<div class="empty">Ancora nessuna dritta. Mandami un link o uno screenshot nella chat.</div>'}`;
+    hydrateImages(body);
+    return;
+  }
+  if (!getToken()) {
+    body.innerHTML = `<div class="msg bot"><img src="icons/claudio.svg" alt="" class="msg-av"><div class="bub">${md('Per parlarmi collega prima la **Memoria** in Home con il tuo token GitHub: i messaggi passano da lì.')}</div></div>
+      <div class="btn-row" style="justify-content:center"><button class="btn primary" data-cact="toMemory">Vai alla Memoria</button></div>`;
+    return;
+  }
+  const atBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 80;
+  body.innerHTML = `
+    ${bubble({ user: { type: 'Bot' }, body: CLAUDIO_HELLO })}
+    ${chat.comments.length ? '' : `<div class="ideas">${CLAUDIO_IDEAS.map((q) => `<button class="chip" data-idea="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}
+    ${chat.comments.map(bubble).join('')}
+    ${pend ? `<div class="msg bot"><img src="icons/claudio.svg" alt="" class="msg-av"><div class="bub typing">${mins > 20 ? md('Non mi è arrivato niente da GitHub. Controlla che il secret **CLAUDE_CODE_OAUTH_TOKEN** sia impostato nel repo.') : '<span></span><span></span><span></span>'}</div></div>` : ''}
+    ${chat.err ? `<div class="card warn-card small">${chatErrText(chat.err)}</div>` : ''}`;
+  chat.pinned = atBottom || chat.stick;
+  hydrateImages(body);
+  if (chat.pinned) { body.scrollTop = body.scrollHeight; chat.stick = false; }
+  chatSeen();
+}
+function openClaudio(tab = 'chat', filter = null) {
+  Object.assign(chat, { tab, filter, stick: true });
+  if (!chat.open) {
+    chat.open = true;
+    history.pushState({ claudio: 1 }, '');
+  }
+  $('#claudioSheet').hidden = false;
+  document.body.classList.add('sheet-open');
+  renderChat();
+  claudioBadge();
+  chatLoad();
+  kbSync();
+  if (filter) setTimeout(() => $(`#tip-${CSS.escape(filter[0])}`)?.scrollIntoView({ block: 'start' }), 60);
+}
+function closeClaudio(fromHistory = false) {
+  if (!chat.open) return;
+  chat.open = false;
+  $('#claudioSheet').hidden = true;
+  document.body.classList.remove('sheet-open');
+  document.activeElement?.blur();
+  claudioBadge();
+  if (!fromHistory && history.state?.claudio) history.back();
+}
+window.addEventListener('popstate', () => closeClaudio(true));
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    const url = URL.createObjectURL(file);
+    im.onload = () => {
+      const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k);
+      c.height = Math.round(im.naturalHeight * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const data = c.toDataURL('image/jpeg', 0.82);
+      resolve({ data, b64: data.split(',')[1] });
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
+    im.src = url;
+  });
+}
+function renderAttach() {
+  const box = $('#claudioAttach');
+  box.hidden = !chat.img;
+  box.innerHTML = chat.img ? `<img src="${chat.img.data}" alt="Screenshot da inviare"><button type="button" data-cact="unattach" aria-label="Togli screenshot">✕</button>` : '';
+}
+async function chatSend() {
+  const ta = $('#claudioText');
+  const text = ta.value.trim();
+  if ((!text && !chat.img) || chat.sending) return;
+  chat.sending = true;
+  $('#claudioForm').classList.add('sending');
+  try {
+    let body = text;
+    if (chat.img) {
+      const path = `inbox/${new Date().toISOString().replace(/[:.]/g, '-')}.jpg`;
+      await ghFile(path, { method: 'PUT', body: JSON.stringify({ message: 'Screenshot per Claudio', content: chat.img.b64, branch: CLOUD.branch }) });
+      chat.blobs[path] = Promise.resolve(chat.img.data);
+      body += `${body ? '\n\n' : ''}![screenshot](${path})`;
+    }
+    const n = await chatIssue();
+    const c = await (await ghApi(`issues/${n}/comments`, { method: 'POST', body: JSON.stringify({ body }) })).json();
+    chat.comments.push(c);
+    chat.etag = null;
+    chat.err = '';
+    ta.value = '';
+    ta.style.height = '';
+    chat.img = null;
+    renderAttach();
+    chat.stick = true;
+  } catch (e) {
+    chat.err = String(e.status || 'rete');
+  } finally {
+    chat.sending = false;
+    $('#claudioForm').classList.remove('sending');
+    renderChat();
+    claudioBadge();
+  }
+}
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-cact],[data-tips],[data-ctab],[data-idea],#claudioFab');
+  if (!el) return;
+  if (el.id === 'claudioFab') { openClaudio(); return; }
+  if (el.dataset.tips) { e.preventDefault(); e.stopPropagation(); openClaudio('tips', el.dataset.tips.split(',')); return; }
+  if (el.dataset.ctab) { chat.tab = el.dataset.ctab; chat.filter = null; chat.stick = true; $('#claudioBody').scrollTop = 0; renderChat(); return; }
+  if (el.dataset.idea) { const ta = $('#claudioText'); ta.value = el.dataset.idea; ta.focus(); return; }
+  const a = el.dataset.cact;
+  if (a === 'open') openClaudio();
+  else if (a === 'close') closeClaudio();
+  else if (a === 'toMemory') { closeClaudio(); setTimeout(() => { location.hash = 'home'; setTimeout(() => $('#cloudState')?.scrollIntoView({ block: 'center' }), 120); }, 150); }
+  else if (a === 'allTips') { chat.filter = null; renderChat(); }
+  else if (a === 'unattach') { chat.img = null; renderAttach(); }
+  else if (a === 'embed') {
+    const box = el.closest('.tip').querySelector('[data-embed]');
+    el.remove();
+    box.innerHTML = `<iframe src="${esc(box.dataset.embed)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" title="Video"></iframe>`;
+    box.classList.add('on');
+  }
+}, true);
+$('#claudioBody').addEventListener('scroll', (e) => { const b = e.target; if (chat.tab === 'chat') chat.pinned = b.scrollHeight - b.scrollTop - b.clientHeight < 80; }, { passive: true });
+$('#claudioForm').addEventListener('submit', (e) => { e.preventDefault(); chatSend(); });
+$('#claudioText').addEventListener('input', (e) => { const t = e.target; t.style.height = ''; t.style.height = `${Math.min(t.scrollHeight, 140)}px`; });
+$('#claudioText').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); chatSend(); } });
+$('#claudioFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try { chat.img = await shrinkImage(f); renderAttach(); } catch (err) { toast('Immagine non leggibile'); }
+});
+// Keep the sheet above the on-screen keyboard.
+if (window.visualViewport) {
+  const fit = () => { const s = $('#claudioSheet').style; s.height = `${visualViewport.height}px`; s.transform = `translateY(${visualViewport.offsetTop}px)`; };
+  visualViewport.addEventListener('resize', fit);
+  visualViewport.addEventListener('scroll', fit);
+  fit();
+}
+// Poll fast while the chat is open or a reply is on its way, slowly otherwise for the badge.
+setInterval(() => { if (document.visibilityState === 'visible' && getToken() && (chat.open || chatPending())) chatLoad(); }, 4000);
+setInterval(() => { if (document.visibilityState === 'visible' && getToken()) { chatLoad(); kbSync(); } }, 60000);
+setInterval(() => { if (chat.open && chatPending()) renderChat(); }, 30000);
+
 /* ---------- router ---------- */
 const VIEWS = { home: viewHome, storia: viewStoria, trofei: viewTrofei, mappa: viewMappa, db: viewDb, trucchi: viewTrucchi };
 function route() {
@@ -873,6 +1220,10 @@ document.addEventListener('click', (e) => {
   } else if (el.dataset.act === 'logout') {
     setToken('');
     PSN = null;
+    KB = { tips: [] };
+    Object.assign(chat, { issue: null, comments: [], etag: null, page: 1, err: '' });
+    IDX = searchIndex();
+    claudioBadge();
     Object.assign(cloud, { sha: null, etag: null, psnEtag: null, remote: null, synced: false });
     setCloud('off');
     rerender();
@@ -942,6 +1293,7 @@ function searchIndex() {
   checklistList().forEach((c) => add({ kind: '100%', name: c.cat, extra: c.note, kw: 'collezionabili checklist completamento', go: () => ['mappa', null] }));
   DB_SECTIONS.filter((s) => !s.linkOnly).forEach((s) => arr(D[s.key]).forEach((x) => add({ kind: s.one || s.label, name: x.name, extra: x.note || x.cat, kw: s.label, url: x.url, go: () => { ui.db = s.key; ui.dbq = x.name; return ['db', null]; } })));
   DB_SECTIONS.filter((s) => s.linkOnly).forEach((s) => add({ kind: 'Database', name: `${s.label} (GTABase)`, extra: s.linkOnly, kw: s.key, url: s.url }));
+  arr(KB.tips).forEach((t) => add({ kind: 'Dritta', name: t.title, code: t.code, extra: `${arr(t.about).map((a) => a.name).join(' · ')} ${t.text}`, kw: `dritta dritte claudio consiglio ${t.source || ''} ${t.code ? 'codice cassaforte combinazione' : ''}`, open: () => openClaudio('tips', [t.id]) }));
   return out;
 }
 let IDX = [];
@@ -960,11 +1312,12 @@ function doSearch(q) {
   box.hidden = false;
   box.innerHTML = scored.slice(0, 50).map(([, i]) => {
     const r = IDX[i];
-    const href = r.go ? '#' : r.url;
-    return `<a href="${esc(href)}" data-sr="${i}" ${r.go ? '' : 'target="_blank" rel="noopener"'}>
+    const inApp = r.go || r.open;
+    const href = inApp ? '#' : r.url;
+    return `<a href="${esc(href)}" data-sr="${i}" ${inApp ? '' : 'target="_blank" rel="noopener"'}>
       <span class="kind">${esc(r.kind)}</span>
       <span class="sr-main"><span class="sr-name">${esc(r.name)}</span>${r.extra ? `<span class="sr-extra">${esc(r.extra)}</span>` : ''}</span>
-      ${r.code ? `<span class="code sm">${esc(r.code)}</span>` : r.go ? '' : '<span class="muted">↗</span>'}
+      ${r.code ? `<span class="code sm">${esc(r.code)}</span>` : inApp ? '' : '<span class="muted">↗</span>'}
     </a>`;
   }).join('') || '<div class="empty">Nessun risultato. Prova con un nome di missione, personaggio, luogo o "cassaforte".</div>';
 }
@@ -979,6 +1332,7 @@ $('#searchResults').addEventListener('click', (e) => {
   const a = e.target.closest('[data-sr]');
   if (!a) return;
   const r = IDX[Number(a.dataset.sr)];
+  if (r.open) { e.preventDefault(); $('#searchResults').hidden = true; sInput.blur(); r.open(); return; }
   if (!r.go) return; // external link opens normally
   e.preventDefault();
   const [tab, rowId] = r.go();
