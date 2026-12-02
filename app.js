@@ -888,6 +888,7 @@ function tipCard(t) {
       ${t.status ? `<span class="pill ${t.status === 'verificato' ? 'ok' : t.status === 'da verificare' ? 'warn' : 'teal'}">${esc(t.status)}</span>` : ''}
     </div>
     <p class="tip-text">${esc(t.text)}</p>
+    ${t.why ? `<p class="tip-why"><strong>Il ragionamento di Claudio:</strong> ${esc(t.why)}</p>` : ''}
     ${t.code ? `<div class="code">${esc(t.code)}</div>` : ''}
     ${arr(t.about).length ? `<div class="rsub">${t.about.map((a) => `<span class="pill">${esc(ABOUT[a.type] || '')} · ${esc(a.name)}</span>`).join('')}</div>` : ''}
     ${/^inbox\/[\w.-]+$/.test(t.img || '') ? `<img class="chat-img" data-gh="${esc(t.img)}" alt="Screenshot">` : ''}
@@ -1293,7 +1294,7 @@ function searchIndex() {
   checklistList().forEach((c) => add({ kind: '100%', name: c.cat, extra: c.note, kw: 'collezionabili checklist completamento', go: () => ['mappa', null] }));
   DB_SECTIONS.filter((s) => !s.linkOnly).forEach((s) => arr(D[s.key]).forEach((x) => add({ kind: s.one || s.label, name: x.name, extra: x.note || x.cat, kw: s.label, url: x.url, go: () => { ui.db = s.key; ui.dbq = x.name; return ['db', null]; } })));
   DB_SECTIONS.filter((s) => s.linkOnly).forEach((s) => add({ kind: 'Database', name: `${s.label} (GTABase)`, extra: s.linkOnly, kw: s.key, url: s.url }));
-  arr(KB.tips).forEach((t) => add({ kind: 'Dritta', name: t.title, code: t.code, extra: `${arr(t.about).map((a) => a.name).join(' · ')} ${t.text}`, kw: `dritta dritte claudio consiglio ${t.source || ''} ${t.code ? 'codice cassaforte combinazione' : ''}`, open: () => openClaudio('tips', [t.id]) }));
+  arr(KB.tips).forEach((t) => add({ kind: 'Dritta', name: t.title, code: t.code, extra: `${arr(t.about).map((a) => a.name).join(' · ')} ${t.text} ${t.why || ''}`, kw: `dritta dritte claudio consiglio ${t.source || ''} ${t.code ? 'codice cassaforte combinazione' : ''}`, open: () => openClaudio('tips', [t.id]) }));
   return out;
 }
 let IDX = [];

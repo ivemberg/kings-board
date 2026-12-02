@@ -591,3 +591,5 @@ body.sheet-open .claudio-fab { display: none; }
 .claudio-card p { margin: 0; }
 .claudio-card:active, .tip-code:active { transform: scale(.98); }
 .tip-code { border-color: rgba(245, 197, 66, .45); }
+.tip-why { margin: 0 0 8px; padding: 8px 10px; border-radius: 12px; font-size: 14px; background: rgba(45, 226, 208, .08); border-left: 3px solid var(--teal); }
+.tip-why strong { color: var(--teal); }
