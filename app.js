@@ -40,14 +40,56 @@ const arr = (x) => (Array.isArray(x) ? x : []);
 function loadState() {
   try {
     const s = JSON.parse(localStorage.getItem(STORE_KEY));
-    if (s && typeof s === 'object') return { missions: {}, trophies: {}, checklist: {}, ...s };
+    if (s && typeof s === 'object') return { missions: {}, trophies: {}, checklist: {}, stamps: {}, ...s };
   } catch (e) { /* storage unavailable */ }
-  return { missions: {}, trophies: {}, checklist: {}, seeded: false };
+  return { missions: {}, trophies: {}, checklist: {}, stamps: {}, seeded: false, updatedAt: 0 };
 }
 function save(touch = true) {
   if (touch) S.updatedAt = Date.now();
   try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
   if (touch) cloudSchedule();
+}
+const KINDS = ['missions', 'trophies', 'checklist'];
+const emptyState = () => ({ missions: {}, trophies: {}, checklist: {}, stamps: {}, seeded: false, updatedAt: 0 });
+// Every user change records when it happened, so two devices can be merged key by key.
+function setVal(kind, id, v) {
+  if (v) S[kind][id] = v; else delete S[kind][id];
+  (S.stamps ||= {})[`${kind}/${id}`] = Date.now();
+  save();
+}
+function replaceState(next) {
+  const t = Date.now();
+  const stamps = { ...(S.stamps || {}), ...(next.stamps || {}) };
+  KINDS.forEach((kind) => {
+    new Set([...Object.keys(S[kind] || {}), ...Object.keys(next[kind] || {})]).forEach((id) => { stamps[`${kind}/${id}`] = t; });
+  });
+  S = { ...emptyState(), ...next, stamps };
+  save();
+}
+function mergeState(a, b) {
+  const out = { ...emptyState(), ...a, stamps: { ...(a.stamps || {}) }, seeded: !!(a.seeded || b.seeded), updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0) };
+  KINDS.forEach((kind) => { out[kind] = { ...(a[kind] || {}) }; });
+  const bs = b.stamps || {};
+  // Values nobody stamped (defaults, PSN-derived, older saves) are simply unioned.
+  KINDS.forEach((kind) => Object.entries(b[kind] || {}).forEach(([id, v]) => {
+    const k = `${kind}/${id}`;
+    if (!(k in out.stamps) && !(k in bs) && !out[kind][id]) out[kind][id] = v;
+  }));
+  Object.entries(bs).forEach(([k, t]) => {
+    if (t <= (out.stamps[k] || 0)) return;
+    const i = k.indexOf('/');
+    const kind = k.slice(0, i);
+    const id = k.slice(i + 1);
+    if (!KINDS.includes(kind)) return;
+    const v = b[kind]?.[id];
+    if (v) out[kind][id] = v; else delete out[kind][id];
+    out.stamps[k] = t;
+  });
+  return out;
+}
+function canon(st) {
+  const sort = (o) => Object.keys(o || {}).sort().map((k) => [k, o[k]]);
+  return JSON.stringify([sort(st.missions), sort(st.trophies), sort(st.checklist), sort(st.stamps), !!st.seeded]);
 }
 function toast(msg) {
   const t = $('#toast');
@@ -80,6 +122,7 @@ function chapterLabel(n) { return n === 0 ? 'Prologo' : `Capitolo ${n}`; }
 
 function seed() {
   if (S.seeded || !D.missions) return;
+  // Unstamped on purpose: an explicit choice made on another device always wins over the default.
   mainMissions().forEach((m) => { if (m.chapter < START_CHAPTER) S.missions[missionId(m)] = true; });
   S.seeded = true;
   save();
@@ -560,48 +603,93 @@ function cloudStateText() {
 }
 function cloudSchedule() {
   if (!getToken()) return;
+  cloud.dirty = true;
   clearTimeout(cloud.timer);
   setCloud('sync');
-  cloud.timer = setTimeout(cloudPush, 1200);
+  cloud.timer = setTimeout(cloudSync, 600);
 }
-async function cloudPush(retry = true) {
-  try {
-    const body = { message: 'Salvataggio King\'s Board', content: b64enc(JSON.stringify(S, null, 1)), branch: CLOUD.branch };
-    if (cloud.sha) body.sha = cloud.sha;
-    const r = await ghFile('progress.json', { method: 'PUT', body: JSON.stringify(body) });
-    cloud.sha = r.content.sha;
-    setCloud('ok');
-  } catch (e) {
-    if (retry && (e.status === 409 || e.status === 422)) {
-      try { cloud.sha = (await ghFile('progress.json')).sha; } catch (e2) { /* keep old sha */ }
-      return cloudPush(false);
-    }
-    setCloud('err', e.message);
-  }
+async function fetchJson(path, tagKey) {
+  const r = await fetch(`https://api.github.com/repos/${CLOUD.owner}/${CLOUD.repo}/contents/${path}?ref=${CLOUD.branch}`, {
+    cache: 'no-store',
+    headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(cloud[tagKey] ? { 'If-None-Match': cloud[tagKey] } : {}) }
+  });
+  if (r.status === 304) return undefined;
+  if (r.status === 404) return { sha: null, data: null };
+  if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
+  cloud[tagKey] = r.headers.get('ETag');
+  const j = await r.json();
+  return { sha: j.sha, data: JSON.parse(b64dec(j.content)) };
 }
-async function cloudPull() {
+// Pull, merge, and push back only what the other side is missing. Runs one at a time.
+async function cloudSync() {
   if (!getToken()) { setCloud('off'); return; }
-  setCloud('sync');
+  if (cloud.running) { cloud.again = true; return; }
+  cloud.running = true;
   try {
-    const [prog, psn] = await Promise.allSettled([ghFile('progress.json'), ghFile('psn.json')]);
-    if (psn.status === 'fulfilled') { PSN = JSON.parse(b64dec(psn.value.content)); applyPsn(); }
-    if (prog.status === 'rejected') throw prog.reason;
-    cloud.sha = prog.value.sha;
-    const remote = JSON.parse(b64dec(prog.value.content));
-    if ((remote.updatedAt || 0) > (S.updatedAt || 0)) {
-      S = { missions: {}, trophies: {}, checklist: {}, ...remote };
-      applyPsn();
-      save(false);
-      setCloud('ok');
-    } else if ((S.updatedAt || 0) > (remote.updatedAt || 0)) {
-      await cloudPush();
-    } else setCloud('ok');
-    rerender();
+    for (let attempt = 0; attempt < 4; attempt++) {
+      cloud.dirty = false;
+      const rem = await fetchJson('progress.json', 'etag');
+      if (rem) { cloud.sha = rem.sha; cloud.remote = rem.data; }
+      const remote = cloud.remote || emptyState();
+      const merged = mergeState(S, remote);
+      if (canon(merged) !== canon(S)) {
+        S = merged;
+        save(false);
+        if (rem && cloud.synced) toast('Aggiornato da un altro dispositivo');
+        rerenderSoon();
+      }
+      if (canon(merged) !== canon(remote)) {
+        try {
+          const body = { message: 'Salvataggio King\'s Board', content: b64enc(JSON.stringify(S, null, 1)), branch: CLOUD.branch };
+          if (cloud.sha) body.sha = cloud.sha;
+          const r = await ghFile('progress.json', { method: 'PUT', body: JSON.stringify(body) });
+          cloud.sha = r.content.sha;
+          cloud.remote = JSON.parse(JSON.stringify(S));
+          cloud.etag = null;
+        } catch (e) {
+          if (e.status === 409 || e.status === 422) { cloud.etag = null; continue; } // someone saved first: merge again
+          throw e;
+        }
+      }
+      cloud.synced = true;
+      if (!cloud.dirty) break;
+    }
+    setCloud(cloud.dirty ? 'sync' : 'ok');
   } catch (e) {
     setCloud('err', e.message);
-    rerender();
+  } finally {
+    cloud.running = false;
+    if (cloud.again) { cloud.again = false; cloudSync(); }
   }
 }
+async function psnSync() {
+  if (!getToken()) return;
+  try {
+    const r = await fetchJson('psn.json', 'psnEtag');
+    if (r === undefined || !r.data) return;
+    PSN = r.data;
+    applyPsn();
+    rerenderSoon();
+  } catch (e) { /* trophies are optional */ }
+}
+function cloudPull() {
+  cloud.etag = null;
+  cloud.psnEtag = null;
+  psnSync().then(() => cloudSync());
+}
+// Live sync: check every few seconds while the app is on screen.
+const LIVE_MS = 6000;
+setInterval(() => { if (document.visibilityState === 'visible' && getToken()) cloudSync(); }, LIVE_MS);
+setInterval(() => { if (document.visibilityState === 'visible') psnSync(); }, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && getToken()) { cloudSync(); psnSync(); } });
+window.addEventListener('online', () => { if (getToken()) cloudSync(); });
+let pendingRender = false;
+function rerenderSoon() {
+  const a = document.activeElement;
+  if (a && /INPUT|TEXTAREA/.test(a.tagName) && a.id !== 'searchInput') { pendingRender = true; return; }
+  if (D.missions) rerender();
+}
+document.addEventListener('focusout', () => { if (pendingRender) { pendingRender = false; setTimeout(rerenderSoon, 0); } });
 // Earned story trophies tell us how far the story is: everything before them is done.
 function applyPsn() {
   if (!PSN?.found || !D.missions) return;
@@ -620,7 +708,8 @@ function applyPsn() {
   });
   let changed = false;
   main.forEach((m) => {
-    if (m.n <= upTo && !S.missions[missionId(m)]) { S.missions[missionId(m)] = true; changed = true; }
+    const id = missionId(m);
+    if (m.n <= upTo && !S.missions[id] && !S.stamps?.[`missions/${id}`]) { S.missions[id] = true; changed = true; }
   });
   if (changed) { save(); toast('Missioni aggiornate dai trofei PSN'); }
 }
@@ -637,7 +726,7 @@ function cloudCard() {
   <div class="card">
     <div class="cloud-row"><span class="cloud-dot" data-s="${cloud.status}"></span><span id="cloudState">${cloudStateText()}</span></div>
     ${has ? `
-      <p class="muted small">Missioni, trofei e checklist si salvano da soli nel repo privato <strong>${CLOUD.repo}</strong>. Apri l'app su un altro dispositivo, inserisci lo stesso token e ritrovi tutto.</p>
+      <p class="muted small">Missioni, trofei e checklist si salvano da soli nel repo privato <strong>${CLOUD.repo}</strong> e si sincronizzano dal vivo: una spunta su un dispositivo compare sugli altri entro pochi secondi.</p>
       <div class="btn-row">
         <button class="btn" data-act="pull">Sincronizza ora</button>
         <button class="btn ghost" data-act="logout">Scollega questo dispositivo</button>
@@ -680,10 +769,9 @@ function rerender() {
 document.addEventListener('click', (e) => {
   const tg = e.target.closest('[data-toggle]');
   if (tg) {
-    const store = S[tg.dataset.toggle];
+    const kind = tg.dataset.toggle;
     const id = tg.dataset.id;
-    if (store[id]) delete store[id]; else store[id] = true;
-    save();
+    setVal(kind, id, !S[kind][id]);
     rerender();
     return;
   }
@@ -696,27 +784,31 @@ document.addEventListener('click', (e) => {
   else if (el.dataset.cl) {
     const k = el.dataset.cl;
     const max = Number(el.dataset.max) || Infinity;
-    S.checklist[k] = Math.max(0, Math.min(max, (Number(S.checklist[k]) || 0) + Number(el.dataset.d)));
-    save();
+    setVal('checklist', k, Math.max(0, Math.min(max, (Number(S.checklist[k]) || 0) + Number(el.dataset.d))));
     rerender();
   } else if (el.dataset.act === 'export') exportState();
   else if (el.dataset.act === 'login') {
     const t = $('#tokenInput').value.trim();
     if (!t) return;
     setToken(t);
+    cloud.synced = false;
     cloudPull();
   } else if (el.dataset.act === 'logout') {
     setToken('');
     PSN = null;
+    Object.assign(cloud, { sha: null, etag: null, psnEtag: null, remote: null, synced: false });
     setCloud('off');
     rerender();
   } else if (el.dataset.act === 'pull') cloudPull();
   else if (el.dataset.act === 'reset') {
     if (confirm('Azzerare i progressi e ripartire dall\'inizio del capitolo 3?')) {
-      S = { missions: {}, trophies: {}, checklist: {}, seeded: false };
+      const prev = S;
+      S = emptyState();
       seed();
+      const next = S;
+      S = prev;
+      replaceState(next);
       applyPsn();
-      save();
       rerender();
       toast('Progressi azzerati');
     }
@@ -752,8 +844,7 @@ function importState(file) {
   file.text().then((txt) => {
     const s = JSON.parse(txt);
     if (!s || typeof s !== 'object' || !s.missions) throw new Error('bad');
-    S = { missions: {}, trophies: {}, checklist: {}, ...s, seeded: true };
-    save();
+    replaceState({ missions: {}, trophies: {}, checklist: {}, ...s, stamps: {}, seeded: true });
     rerender();
     toast('Backup importato');
   }).catch(() => toast('File non valido'));

@@ -1,4 +1,4 @@
-const VERSION = 'kb-v2';
+const VERSION = 'kb-v3';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   ...['codes', 'missions', 'trophies', 'cheats', 'checklist', 'controls', 'characters', 'properties', 'radio', 'gangs', 'map'].map((f) => `data/${f}.json`)];
 
