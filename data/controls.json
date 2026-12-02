@@ -1,0 +1,142 @@
+{
+ "onfoot": [
+  {
+   "action": "Movimento",
+   "button": "Stick sinistro"
+  },
+  {
+   "action": "Correre",
+   "button": "L3 (clic)"
+  },
+  {
+   "action": "Salto / Arrampicata",
+   "button": "Croce"
+  },
+  {
+   "action": "Accovacciarsi",
+   "button": "Cerchio"
+  },
+  {
+   "action": "Mettersi al riparo / uscire dal riparo",
+   "button": "R1"
+  },
+  {
+   "action": "Interagire (porte, oggetti, veicoli)",
+   "button": "Triangolo"
+  },
+  {
+   "action": "Interagire con le persone",
+   "button": "L2 (tieni premuto)"
+  },
+  {
+   "action": "Mirare",
+   "button": "L2 (tieni premuto)"
+  },
+  {
+   "action": "Sparare",
+   "button": "R2"
+  },
+  {
+   "action": "Corpo a corpo",
+   "button": "Quadrato"
+  },
+  {
+   "action": "Equipaggiamento (armi e oggetti)",
+   "button": "L1 (tieni premuto)"
+  },
+  {
+   "action": "Concentrazione di combattimento",
+   "button": "L3 + R3"
+  },
+  {
+   "action": "Telefono",
+   "button": "Freccia su"
+  },
+  {
+   "action": "App WAiNK",
+   "button": "Freccia su (tieni premuto)"
+  },
+  {
+   "action": "Menu partner",
+   "button": "Freccia destra (tieni premuto)"
+  },
+  {
+   "action": "Cambia personaggio Jason/Lucia",
+   "button": "Freccia destra (tieni premuto) + R1"
+  },
+  {
+   "action": "Mappa",
+   "button": "Touchpad"
+  },
+  {
+   "action": "Menu pausa",
+   "button": "OPTIONS"
+  }
+ ],
+ "vehicle": [
+  {
+   "action": "Sterzare",
+   "button": "Stick sinistro"
+  },
+  {
+   "action": "Accelerare",
+   "button": "R2"
+  },
+  {
+   "action": "Freno / Retromarcia",
+   "button": "L2"
+  },
+  {
+   "action": "Freno a mano",
+   "button": "Croce"
+  },
+  {
+   "action": "Clacson / Protossido",
+   "button": "L3 (clic)"
+  },
+  {
+   "action": "Abbassarsi per nascondersi",
+   "button": "Cerchio (tieni premuto)"
+  },
+  {
+   "action": "Sparare dal veicolo",
+   "button": "R1"
+  },
+  {
+   "action": "Estrarre l'arma",
+   "button": "L1"
+  },
+  {
+   "action": "Selezionare arma del veicolo",
+   "button": "L1 (tieni premuto)"
+  },
+  {
+   "action": "Menu veicolo (radio, fari, finestrini)",
+   "button": "Freccia sinistra (tieni premuto)"
+  },
+  {
+   "action": "Info veicolo sull'HUD",
+   "button": "Freccia giù"
+  },
+  {
+   "action": "Calcio / colpo con la portiera (bici e scooter)",
+   "button": "Quadrato"
+  },
+  {
+   "action": "Guardare indietro",
+   "button": "R3 (tieni premuto)"
+  },
+  {
+   "action": "Uscire dal veicolo",
+   "button": "Triangolo"
+  },
+  {
+   "action": "Fermarsi e poi uscire",
+   "button": "Triangolo (tieni premuto)"
+  },
+  {
+   "action": "Saltare fuori in corsa",
+   "button": "Triangolo (doppio tocco)"
+  }
+ ]
+}

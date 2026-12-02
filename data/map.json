@@ -1,0 +1,701 @@
+{
+ "url": "https://www.gtabase.com/it/gta-6/mappa/",
+ "categories": [
+  {
+   "name": "Garage",
+   "group": "Personale",
+   "count": 21,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=garages"
+  },
+  {
+   "name": "Case sicure",
+   "group": "Personale",
+   "count": 5,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=safehouses"
+  },
+  {
+   "name": "Banche",
+   "group": "Rapine",
+   "count": 22,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=bank"
+  },
+  {
+   "name": "Recinzioni",
+   "group": "Rapine",
+   "count": 14,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=fence"
+  },
+  {
+   "name": "Operazioni illegali",
+   "group": "Rapine",
+   "count": 40,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=gang-operation"
+  },
+  {
+   "name": "Kitty Litter Labs",
+   "group": "Rapine",
+   "count": 20,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=kitty-litter-lab"
+  },
+  {
+   "name": "Prestiti a breve termine",
+   "group": "Rapine",
+   "count": 7,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=payday-loan"
+  },
+  {
+   "name": "Casseforti",
+   "group": "Rapine",
+   "count": 309,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=safe"
+  },
+  {
+   "name": "Smash 'n' Grabs",
+   "group": "Rapine",
+   "count": 35,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=smash-n-grab"
+  },
+  {
+   "name": "Bancomat trainabili",
+   "group": "Rapine",
+   "count": 127,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=towable-atm"
+  },
+  {
+   "name": "Salti BASE",
+   "group": "Attività",
+   "count": 25,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=base-jump"
+  },
+  {
+   "name": "Alette di coltello",
+   "group": "Attività",
+   "count": 40,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=knife-flight"
+  },
+  {
+   "name": "Meditazioni",
+   "group": "Attività",
+   "count": 11,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=meditation"
+  },
+  {
+   "name": "Salti acrobatici",
+   "group": "Attività",
+   "count": 130,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=stunt-jumps"
+  },
+  {
+   "name": "Sotto il ponte",
+   "group": "Attività",
+   "count": 202,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=under-the-bridge"
+  },
+  {
+   "name": "Macchine da sala giochi",
+   "group": "Attività",
+   "count": 31,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=arcade"
+  },
+  {
+   "name": "Pallacanestro",
+   "group": "Attività",
+   "count": 100,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=basketball"
+  },
+  {
+   "name": "Raduno di auto",
+   "group": "Attività",
+   "count": 3,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=car-meet"
+  },
+  {
+   "name": "Gare di droni",
+   "group": "Attività",
+   "count": 42,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=drone-race"
+  },
+  {
+   "name": "Luoghi per la pesca",
+   "group": "Attività",
+   "count": 36,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=fishing"
+  },
+  {
+   "name": "Complesso della banda",
+   "group": "Attività",
+   "count": 2,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=gang-compound"
+  },
+  {
+   "name": "Golf",
+   "group": "Attività",
+   "count": 3,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=golf"
+  },
+  {
+   "name": "Palestra",
+   "group": "Attività",
+   "count": 9,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=gym"
+  },
+  {
+   "name": "Luoghi di caccia",
+   "group": "Attività",
+   "count": 32,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=hunting"
+  },
+  {
+   "name": "Minigolf",
+   "group": "Attività",
+   "count": 3,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=mini-golf"
+  },
+  {
+   "name": "Piscina",
+   "group": "Attività",
+   "count": 17,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=pool"
+  },
+  {
+   "name": "Gare",
+   "group": "Attività",
+   "count": 41,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=race"
+  },
+  {
+   "name": "Sfide di gara",
+   "group": "Attività",
+   "count": 13,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=race-challenge"
+  },
+  {
+   "name": "Eventi casuali",
+   "group": "Attività",
+   "count": 563,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=random-event"
+  },
+  {
+   "name": "Poligono di tiro",
+   "group": "Attività",
+   "count": 15,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=shooting-range"
+  },
+  {
+   "name": "1010 Murales",
+   "group": "Oggetti da collezione",
+   "count": 5,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=mural"
+  },
+  {
+   "name": "Ahol Street Art",
+   "group": "Oggetti da collezione",
+   "count": 113,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=ahol-street-art"
+  },
+  {
+   "name": "Scambi di libri",
+   "group": "Oggetti da collezione",
+   "count": 7,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=book-swap"
+  },
+  {
+   "name": "Fenicotteri della cocaina",
+   "group": "Oggetti da collezione",
+   "count": 114,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=cocaine-flamingos"
+  },
+  {
+   "name": "Fumetti",
+   "group": "Oggetti da collezione",
+   "count": 6,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=comics"
+  },
+  {
+   "name": "Pacchetto nascosto",
+   "group": "Oggetti da collezione",
+   "count": 195,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=hidden-packages"
+  },
+  {
+   "name": "Orologi di lusso",
+   "group": "Oggetti da collezione",
+   "count": 37,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=luxury-watch"
+  },
+  {
+   "name": "Riviste e libri",
+   "group": "Oggetti da collezione",
+   "count": 46,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=magazine"
+  },
+  {
+   "name": "Riviste di stile",
+   "group": "Oggetti da collezione",
+   "count": 45,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=style-magazine"
+  },
+  {
+   "name": "Messaggi in bottiglia",
+   "group": "Oggetti da collezione",
+   "count": 6,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=message-bottle"
+  },
+  {
+   "name": "Meteoriti",
+   "group": "Oggetti da collezione",
+   "count": 154,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=meteorite"
+  },
+  {
+   "name": "Tesori",
+   "group": "Oggetti da collezione",
+   "count": 53,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=treasure"
+  },
+  {
+   "name": "Naufragi",
+   "group": "Oggetti da collezione",
+   "count": 8,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=shipwreck"
+  },
+  {
+   "name": "Scoperte sottomarine",
+   "group": "Oggetti da collezione",
+   "count": 33,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=underwater"
+  },
+  {
+   "name": "Playlist uniche",
+   "group": "Oggetti da collezione",
+   "count": 7,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=playlist"
+  },
+  {
+   "name": "Waink: Curiosità",
+   "group": "Oggetti da collezione",
+   "count": 36,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=waink-curiosity"
+  },
+  {
+   "name": "Waink: Punti di riferimento",
+   "group": "Oggetti da collezione",
+   "count": 31,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=waink-landmark"
+  },
+  {
+   "name": "Waink: Sculture",
+   "group": "Oggetti da collezione",
+   "count": 23,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=waink-sculpture"
+  },
+  {
+   "name": "Waink: Cartelloni pubblicitari di Peewee",
+   "group": "Oggetti da collezione",
+   "count": 4,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=waink-peewee"
+  },
+  {
+   "name": "Waink: No Flusher Tags",
+   "group": "Oggetti da collezione",
+   "count": 17,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=waink-noflusher"
+  },
+  {
+   "name": "Casse del tesoro gialle",
+   "group": "Oggetti da collezione",
+   "count": 723,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=yellow-loot-box"
+  },
+  {
+   "name": "Contenitori SCOOP",
+   "group": "Oggetti da collezione",
+   "count": 207,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=scoop-container"
+  },
+  {
+   "name": "La prossima prostituta più famosa d'America",
+   "group": "Carte collezionabili",
+   "count": 25,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-americas-next-top-hooker"
+  },
+  {
+   "name": "Lotta in giardino",
+   "group": "Carte collezionabili",
+   "count": 12,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-backyard-wrestling"
+  },
+  {
+   "name": "Delizie Ballerine",
+   "group": "Carte collezionabili",
+   "count": 20,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-delights"
+  },
+  {
+   "name": "Universo dei fumetti di Ed",
+   "group": "Carte collezionabili",
+   "count": 36,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-ed-comics"
+  },
+  {
+   "name": "Ballerini del Fante di Cuori",
+   "group": "Carte collezionabili",
+   "count": 36,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-jack-of-hearts"
+  },
+  {
+   "name": "Penetratori di Liberty City",
+   "group": "Carte collezionabili",
+   "count": 24,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-liberty-city-penetrators"
+  },
+  {
+   "name": "Scambisti di Liberty City",
+   "group": "Carte collezionabili",
+   "count": 25,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-liberty-city-swingers"
+  },
+  {
+   "name": "L'ira di Liberty City",
+   "group": "Carte collezionabili",
+   "count": 25,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-liberty-city-wrath"
+  },
+  {
+   "name": "Los Santos Corkers",
+   "group": "Carte collezionabili",
+   "count": 24,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-los-santos-corkers"
+  },
+  {
+   "name": "Panico a Los Santos",
+   "group": "Carte collezionabili",
+   "count": 24,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-los-santos-panic"
+  },
+  {
+   "name": "Los Santos Pounders",
+   "group": "Carte collezionabili",
+   "count": 24,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-los-santos-pounders"
+  },
+  {
+   "name": "Nine1Nine Dancers",
+   "group": "Carte collezionabili",
+   "count": 36,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-nine1nine"
+  },
+  {
+   "name": "Destra: l'eroe d'America",
+   "group": "Carte collezionabili",
+   "count": 36,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-right-wing"
+  },
+  {
+   "name": "Le leggende di Ratface",
+   "group": "Carte collezionabili",
+   "count": 36,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-legends-of-ratface"
+  },
+  {
+   "name": "Vice City Club De Fútbol",
+   "group": "Carte collezionabili",
+   "count": 30,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-vice-city-club-de-futbol"
+  },
+  {
+   "name": "Fenicotteri di Vice City",
+   "group": "Carte collezionabili",
+   "count": 25,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-vice-city-flamingos"
+  },
+  {
+   "name": "Lamantini della città di Vice",
+   "group": "Carte collezionabili",
+   "count": 24,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-vice-city-manatees"
+  },
+  {
+   "name": "Vice City Narcos",
+   "group": "Carte collezionabili",
+   "count": 25,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=card-vice-city-narcos"
+  },
+  {
+   "name": "Eliporti",
+   "group": "Veicoli",
+   "count": 53,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=helipads"
+  },
+  {
+   "name": "Fermate dell'autobus",
+   "group": "Veicoli",
+   "count": 287,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=bus-stop"
+  },
+  {
+   "name": "Autolavaggi",
+   "group": "Veicoli",
+   "count": 6,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=car-wash"
+  },
+  {
+   "name": "Parking Garages",
+   "group": "Veicoli",
+   "count": 29,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=parking-garage"
+  },
+  {
+   "name": "Caricabatterie elettrici",
+   "group": "Veicoli",
+   "count": 126,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=ev-charger"
+  },
+  {
+   "name": "Stazioni di servizio",
+   "group": "Veicoli",
+   "count": 57,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=gas-station"
+  },
+  {
+   "name": "Officine di modifica",
+   "group": "Veicoli",
+   "count": 14,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=vehicle-mod-shop"
+  },
+  {
+   "name": "Paga e spruzza",
+   "group": "Veicoli",
+   "count": 19,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=pay-n-spray"
+  },
+  {
+   "name": "Stazioni ferroviarie e della metropolitana",
+   "group": "Veicoli",
+   "count": 31,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=public-transport"
+  },
+  {
+   "name": "Aeroporti e campi d'aviazione",
+   "group": "Veicoli",
+   "count": 10,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=airports"
+  },
+  {
+   "name": "Terminal dei traghetti",
+   "group": "Veicoli",
+   "count": 2,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=ferry-terminals"
+  },
+  {
+   "name": "Veicoli eccezionali",
+   "group": "Veicoli",
+   "count": 260,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=standout-vehicle"
+  },
+  {
+   "name": "Noleggio veicoli",
+   "group": "Veicoli",
+   "count": 7,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=vehicle-rental"
+  },
+  {
+   "name": "Richieste di veicoli",
+   "group": "Veicoli",
+   "count": 17,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=vehicle-request"
+  },
+  {
+   "name": "Generazione di veicoli",
+   "group": "Veicoli",
+   "count": 238,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=vehicle-spawn"
+  },
+  {
+   "name": "Auto d'epoca di Wyman",
+   "group": "Veicoli",
+   "count": 15,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=wyman-car"
+  },
+  {
+   "name": "Porti turistici",
+   "group": "Veicoli",
+   "count": 18,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=marinas"
+  },
+  {
+   "name": "Recupero con paracadute",
+   "group": "Armi e oggetti",
+   "count": 24,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=parachuting"
+  },
+  {
+   "name": "Ammu-Nations",
+   "group": "Armi e oggetti",
+   "count": 24,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=ammu-nation"
+  },
+  {
+   "name": "Raccolta di armi",
+   "group": "Armi e oggetti",
+   "count": 138,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=weapon-spawn"
+  },
+  {
+   "name": "Armi uniche",
+   "group": "Armi e oggetti",
+   "count": 120,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=unique-weapon"
+  },
+  {
+   "name": "Abbigliamento casual e streetwear",
+   "group": "Stile",
+   "count": 18,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=clothing"
+  },
+  {
+   "name": "Abbigliamento sportivo",
+   "group": "Stile",
+   "count": 11,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=clothing-sportswear"
+  },
+  {
+   "name": "Abbigliamento formale",
+   "group": "Stile",
+   "count": 10,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=clothing-formal"
+  },
+  {
+   "name": "Souvenir e costumi da bagno",
+   "group": "Stile",
+   "count": 24,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=clothing-souvenir"
+  },
+  {
+   "name": "Negozi dell'usato",
+   "group": "Stile",
+   "count": 5,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=clothing-thrift"
+  },
+  {
+   "name": "Raccolta di abiti",
+   "group": "Stile",
+   "count": 20,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=clothing-pickups"
+  },
+  {
+   "name": "Elettronica",
+   "group": "Stile",
+   "count": 18,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=electronics"
+  },
+  {
+   "name": "Calzature",
+   "group": "Stile",
+   "count": 17,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=footwear"
+  },
+  {
+   "name": "Capelli e bellezza",
+   "group": "Stile",
+   "count": 18,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=haircut"
+  },
+  {
+   "name": "Negozio di telefoni",
+   "group": "Stile",
+   "count": 1,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=phone-store"
+  },
+  {
+   "name": "Tatuaggi",
+   "group": "Stile",
+   "count": 11,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=tattoo"
+  },
+  {
+   "name": "Barre",
+   "group": "Cibo & Bevande",
+   "count": 141,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=bar"
+  },
+  {
+   "name": "Caffetterie e locali da asporto",
+   "group": "Cibo & Bevande",
+   "count": 115,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=cafe-takeout"
+  },
+  {
+   "name": "Negozi di alimentari",
+   "group": "Cibo & Bevande",
+   "count": 73,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=convenience-store"
+  },
+  {
+   "name": "Fast food",
+   "group": "Cibo & Bevande",
+   "count": 36,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=food-and-drink"
+  },
+  {
+   "name": "Negozi di liquori",
+   "group": "Cibo & Bevande",
+   "count": 14,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=liquor-store"
+  },
+  {
+   "name": "Cibo di strada",
+   "group": "Cibo & Bevande",
+   "count": 164,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=street-food"
+  },
+  {
+   "name": "Discoteca",
+   "group": "Cibo & Bevande",
+   "count": 5,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=nightclub"
+  },
+  {
+   "name": "Uova di Pasqua",
+   "group": "Luoghi locali",
+   "count": 161,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=easter-eggs"
+  },
+  {
+   "name": "Bancomat",
+   "group": "Luoghi locali",
+   "count": 227,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=atm"
+  },
+  {
+   "name": "Città & Paesi",
+   "group": "Luoghi locali",
+   "count": 15,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=city-town"
+  },
+  {
+   "name": "Caserme dei pompieri",
+   "group": "Luoghi locali",
+   "count": 17,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=fire-station"
+  },
+  {
+   "name": "Ospedali",
+   "group": "Luoghi locali",
+   "count": 8,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=hospital"
+  },
+  {
+   "name": "Punti di riferimento",
+   "group": "Luoghi locali",
+   "count": 58,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=landmark"
+  },
+  {
+   "name": "Stazioni di polizia",
+   "group": "Luoghi locali",
+   "count": 20,
+   "url": "https://www.gtabase.com/it/gta-6/mappa/?feature=police-station"
+  }
+ ]
+}

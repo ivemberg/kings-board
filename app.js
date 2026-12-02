@@ -1,0 +1,688 @@
+'use strict';
+
+const FILES = ['codes', 'missions', 'trophies', 'cheats', 'checklist', 'controls', 'characters', 'properties', 'radio', 'gangs', 'map'];
+const DB_SECTIONS = [
+  { key: 'vehicles', label: 'Veicoli', url: 'https://www.gtabase.com/it/gta-6/veicoli/', linkOnly: '599 veicoli con classi, prezzi e velocità, più i 281 veicoli eccezionali.' },
+  { key: 'weapons', label: 'Armi', url: 'https://www.gtabase.com/it/gta-6/armi/', linkOnly: 'Tutte le armi con statistiche, prezzi Ammu-Nation e dove trovarle.' },
+  { key: 'characters', label: 'Personaggi', one: 'Personaggio', url: 'https://www.gtabase.com/it/gta-6/personaggi/' },
+  { key: 'properties', label: 'Proprietà', one: 'Proprietà', url: 'https://www.gtabase.com/it/gta-6/proprieta/' },
+  { key: 'radio', label: 'Radio', one: 'Radio', url: 'https://www.gtabase.com/it/gta-6/colonna-sonora' },
+  { key: 'gangs', label: 'Bande', one: 'Banda', url: 'https://www.gtabase.com/it/gta-6/bande/' },
+  { key: 'animals', label: 'Animali', url: 'https://www.gtabase.com/it/gta-6/animali/', linkOnly: '255 animali di Leonida, utili per i trofei di caccia e foto.' }
+];
+const LINKS = {
+  map: 'https://www.gtabase.com/it/gta-6/mappa/',
+  locations: 'https://www.gtabase.com/it/gta-6/posizioni-sulla-mappa/',
+  missions: 'https://www.gtabase.com/it/gta-6/missioni/',
+  strangers: 'https://www.gtabase.com/it/gta-6/strangers-missions/',
+  activities: 'https://www.gtabase.com/it/gta-6/missioni-secondarie/',
+  trophies: 'https://www.gtabase.com/it/articoli/gta-6/elenco-trofei-e-obiettivi-di-gta-6-ps5-xbox-series',
+  checklist: 'https://www.gtabase.com/it/articoli/gta-6/gta-6-guida-al-completamento-al-100-checklist-interattiva',
+  cheats: 'https://www.gtabase.com/it/gta-6/trucchi-gta-6-ps5-codici-cheat',
+  controls: 'https://www.gtabase.com/it/articoli/gta-6/guida-ai-comandi-di-gta-6-per-ps5-e-xbox',
+  hub: 'https://www.gtabase.com/it/gta-6/'
+};
+const START_CHAPTER = 3;
+const STORE_KEY = 'kingsboard.v1';
+
+const D = {};
+let S = loadState();
+const ui = { storia: 'main', trofei: 'todo', db: 'characters', dbq: '', openCh: null, cheat: 'all' };
+
+/* ---------- utils ---------- */
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const arr = (x) => (Array.isArray(x) ? x : []);
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && typeof s === 'object') return { missions: {}, trophies: {}, checklist: {}, ...s };
+  } catch (e) { /* storage unavailable */ }
+  return { missions: {}, trophies: {}, checklist: {}, seeded: false };
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function img(src, cls = 'thumb', alt = '') {
+  if (!src) return '';
+  return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
+}
+const CHECK_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0b1a12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function checkBtn(kind, id, on, label) {
+  return `<button class="check ${on ? 'on' : ''}" data-toggle="${kind}" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${esc(label)}">${CHECK_SVG}</button>`;
+}
+const extLink = (url) => (url ? `<a class="ext" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Apri su GTABase">↗</a>` : '');
+
+/* ---------- data model ---------- */
+function missionId(m, prefix = 'm') {
+  return m.n != null && prefix === 'm' && !m.optional ? `m${m.n}` : `${prefix}-${slug(m.name)}`;
+}
+function mainMissions() { return arr(D.missions?.main).filter((m) => !m.optional); }
+function optMissions() { return arr(D.missions?.main).filter((m) => m.optional); }
+function chapters() {
+  const ch = arr(D.missions?.chapters);
+  return ch.length ? ch : [0, 1, 2, 3, 4, 5].map((n) => ({ n, title: n ? `Capitolo ${n}` : 'Prologo' }));
+}
+function chapterLabel(n) { return n === 0 ? 'Prologo' : `Capitolo ${n}`; }
+
+function seed() {
+  if (S.seeded || !D.missions) return;
+  mainMissions().forEach((m) => { if (m.chapter < START_CHAPTER) S.missions[missionId(m)] = true; });
+  S.seeded = true;
+  save();
+}
+function currentChapter() {
+  for (const c of chapters()) {
+    const list = mainMissions().filter((m) => m.chapter === c.n);
+    if (list.some((m) => !S.missions[missionId(m)])) return c.n;
+  }
+  return chapters().at(-1)?.n ?? START_CHAPTER;
+}
+function nextMissions(k = 3) {
+  return mainMissions().filter((m) => !S.missions[missionId(m)]).slice(0, k);
+}
+function trophyId(t) { return `t-${slug(t.name)}`; }
+function trophyList() { return arr(D.trophies); }
+function checklistList() { return arr(D.checklist); }
+const isMoney = (c) => /\(\$\)/.test(c.cat);
+const isStory = (c) => /storia principale/i.test(c.cat);
+function clValue(c) {
+  if (isStory(c)) return mainMissions().filter((m) => S.missions[missionId(m)]).length;
+  return Number(S.checklist[slug(c.cat)]) || 0;
+}
+const money = (n) => `$${Number(n).toLocaleString('it-IT')}`;
+
+/* ---------- art ---------- */
+function sunsetArt(cls = 'scene') {
+  // Original illustration: striped sun, skyline, palms and ocean.
+  return `
+<svg class="${cls}" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#ff9a52"/><stop offset="1" stop-color="#ff3d9a"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5f9e" stop-opacity=".55"/><stop offset="1" stop-color="#2a0f45" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="sunclip"><rect x="0" y="0" width="400" height="150"/></clipPath>
+  </defs>
+  <g clip-path="url(#sunclip)">
+    <circle cx="280" cy="140" r="78" fill="url(#sun)"/>
+    <g fill="#3a1350">
+      <rect x="190" y="112" width="180" height="4"/><rect x="190" y="124" width="180" height="6"/>
+      <rect x="190" y="137" width="180" height="8"/>
+    </g>
+  </g>
+  <g fill="#1f0a33">
+    <rect x="20" y="104" width="16" height="46"/><rect x="40" y="88" width="12" height="62"/><rect x="56" y="110" width="18" height="40"/>
+    <rect x="78" y="76" width="10" height="74"/><rect x="92" y="98" width="20" height="52"/><rect x="116" y="118" width="14" height="32"/>
+    <rect x="132" y="92" width="11" height="58"/><rect x="146" y="108" width="22" height="42"/>
+  </g>
+  <rect x="0" y="150" width="400" height="70" fill="url(#sea)"/>
+  <g stroke="#ffd1a6" stroke-opacity=".5" stroke-width="2" stroke-linecap="round">
+    <path d="M230 160h100"/><path d="M245 172h70"/><path d="M262 184h36"/>
+  </g>
+  <g fill="#14061f">
+    <path d="M352 220c-2-50 2-92 14-130l4 1c-10 38-13 80-11 129z"/>
+    <path d="M368 92c-20-14-44-12-60 2 18-6 38-4 56 4z"/>
+    <path d="M368 92c-4-22-22-36-42-38 16 8 30 20 38 40z"/>
+    <path d="M368 92c14-18 38-22 56-12-18 0-38 6-52 16z"/>
+    <path d="M368 92c20-4 40 6 50 24-14-10-32-16-48-18z"/>
+    <path d="M368 92c-14 4-26 18-30 34 8-14 18-24 32-30z"/>
+    <path d="M312 220c-1-36 2-64 10-92l3 1c-7 27-9 55-8 91z"/>
+    <path d="M323 130c-14-10-32-9-44 1 13-4 28-3 41 3z"/>
+    <path d="M323 130c10-12 28-15 40-8-12 0-27 4-38 11z"/>
+    <path d="M323 130c-2-16-16-26-30-27 11 6 22 14 28 29z"/>
+    <path d="M323 130c14-2 28 5 34 18-10-7-22-11-33-13z"/>
+  </g>
+</svg>`;
+}
+
+/* ---------- PS buttons ---------- */
+const BTN_MAP = {
+  x: ['✕', 'x'], cross: ['✕', 'x'], croce: ['✕', 'x'], '✕': ['✕', 'x'],
+  o: ['○', 'o'], circle: ['○', 'o'], cerchio: ['○', 'o'], '○': ['○', 'o'],
+  triangle: ['△', 't'], triangolo: ['△', 't'], '△': ['△', 't'],
+  square: ['□', 's'], quadrato: ['□', 's'], '□': ['□', 's'],
+  'freccia su': ['↑', 'dp'], 'freccia giù': ['↓', 'dp'], 'freccia giu': ['↓', 'dp'], 'freccia sinistra': ['←', 'dp'], 'freccia destra': ['→', 'dp'],
+  up: ['↑', 'dp'], su: ['↑', 'dp'], '↑': ['↑', 'dp'],
+  down: ['↓', 'dp'], giu: ['↓', 'dp'], 'giù': ['↓', 'dp'], '↓': ['↓', 'dp'],
+  left: ['←', 'dp'], sinistra: ['←', 'dp'], '←': ['←', 'dp'],
+  right: ['→', 'dp'], destra: ['→', 'dp'], '→': ['→', 'dp']
+};
+function psButton(b) {
+  const k = String(b).trim();
+  const m = BTN_MAP[k.toLowerCase()];
+  if (m) return `<span class="psb ${m[1]}">${m[0]}</span>`;
+  if (/^[LR][123]$/i.test(k)) return `<span class="psb sh">${esc(k.toUpperCase())}</span>`;
+  return `<span class="psb sh">${esc(k)}</span>`;
+}
+function psSeq(seq) {
+  const list = Array.isArray(seq) ? seq : String(seq || '').split(/[\s,]+/).filter(Boolean);
+  return `<div class="seq">${list.map(psButton).join('')}</div>`;
+}
+
+/* ---------- views ---------- */
+function viewHome() {
+  const main = mainMissions();
+  const doneMain = main.filter((m) => S.missions[missionId(m)]).length;
+  const tro = trophyList();
+  const doneTro = tro.filter((t) => S.trophies[trophyId(t)]).length;
+  const cl = checklistList();
+  // Weighted by the in-game 100% percentages when present.
+  const w = (c) => parseFloat(c.pct) || 0;
+  const wTot = cl.reduce((a, c) => a + w(c), 0);
+  const clTotal = (c) => (isStory(c) ? mainMissions().length : Number(c.count) || 0);
+  const wDone = cl.reduce((a, c) => a + (clTotal(c) ? w(c) * Math.min(clValue(c) / clTotal(c), 1) : 0), 0);
+  const cur = currentChapter();
+  const curInfo = chapters().find((c) => c.n === cur) || { n: cur, title: '' };
+  const curList = main.filter((m) => m.chapter === cur);
+  const curDone = curList.filter((m) => S.missions[missionId(m)]).length;
+  const next = nextMissions(4);
+  const missable = tro.filter((t) => t.missable && !S.trophies[trophyId(t)]);
+
+  return `
+  <section class="hero">
+    ${sunsetArt('scene')}
+    <div class="eyebrow">Sei qui · ${esc(chapterLabel(cur))}</div>
+    <h2>${esc(curInfo.title || chapterLabel(cur))}</h2>
+    <p>${curDone} di ${curList.length} missioni principali completate in questo capitolo.</p>
+    <div class="bar"><span style="width:${pct(curDone, curList.length)}%"></span></div>
+  </section>
+
+  <div class="stats">
+    <a class="card stat" href="#storia"><div class="num">${pct(doneMain, main.length)}%</div><div class="lbl">Storia · ${doneMain}/${main.length}</div><div class="bar"><span style="width:${pct(doneMain, main.length)}%"></span></div></a>
+    <a class="card stat" href="#trofei"><div class="num">${doneTro}<span class="muted" style="font-size:18px">/${tro.length}</span></div><div class="lbl">Trofei PS5</div><div class="bar"><span style="width:${pct(doneTro, tro.length)}%"></span></div></a>
+    <a class="card stat" href="#mappa"><div class="num">${wTot ? Math.floor((wDone / wTot) * 100) : 0}%</div><div class="lbl">Completamento 100%</div><div class="bar"><span style="width:${wTot ? (wDone / wTot) * 100 : 0}%"></span></div></a>
+  </div>
+
+  <h2 class="section-title">Prossime missioni</h2>
+  <div class="card" style="padding:0">
+    <div class="list" style="border-top:0">${next.length ? next.map((m) => missionRow(m, 'm')).join('') : '<div class="empty">Storia completata. Re di Leonida.</div>'}</div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:16px">
+    <a class="card neon-card" href="${LINKS.map}" target="_blank" rel="noopener">
+      <div class="eyebrow-s">Mappa interattiva</div>
+      <h3>Apri la mappa di Leonida ↗</h3>
+      <p class="muted small">Oltre 7.000 punti su GTABase: collezionabili, attività, negozi, segreti.</p>
+    </a>
+    <a class="card neon-card teal" href="#trofei" data-trofei="missable">
+      <div class="eyebrow-s">Occhio</div>
+      <h3>${missable.length} trofei mancabili da fare</h3>
+      <p class="muted small">Controllali prima di andare avanti con la storia.</p>
+    </a>
+  </div>
+
+  <h2 class="section-title" style="margin-top:22px">Salvataggio</h2>
+  <div class="card">
+    <p class="muted small" style="margin-top:0">I progressi stanno solo su questo dispositivo. Esporta un backup per spostarli su un altro telefono o browser.</p>
+    <div class="btn-row">
+      <button class="btn" data-act="export">Esporta backup</button>
+      <label class="btn">Importa backup<input type="file" accept="application/json" data-act="import" hidden></label>
+      <button class="btn ghost" data-act="reset">Riparti dal capitolo 3</button>
+    </div>
+  </div>
+  ${foot()}`;
+}
+
+function missionRow(m, prefix) {
+  const id = missionId(m, prefix);
+  const on = !!S.missions[id];
+  const sub = [
+    prefix === 'm' ? `<span class="pill ${m.optional ? 'teal' : ''}">${m.optional ? 'Opzionale' : esc(chapterLabel(m.chapter))}</span>` : '',
+    m.giver ? `<span>${esc(m.giver)}</span>` : '',
+    m.note ? `<span>${esc(m.note)}</span>` : ''
+  ].filter(Boolean).join('');
+  return `
+  <div class="row ${on ? 'done' : ''}" id="r-${esc(id)}">
+    ${checkBtn('missions', id, on, `Segna ${m.name} come completata`)}
+    ${m.n != null && !m.optional ? `<span class="mnum">${m.n}</span>` : ''}
+    ${img(m.img, 'thumb', m.name)}
+    <div class="rmain"><div class="rname">${esc(m.name)}</div>${sub ? `<div class="rsub">${sub}</div>` : ''}</div>
+    ${extLink(m.url)}
+  </div>`;
+}
+
+function viewStoria() {
+  const tabs = [['main', 'Principali'], ['opt', 'Opzionali'], ['strangers', 'Strangers'], ['act', 'Attività']];
+  const chips = `<div class="chips">${tabs.map(([k, l]) => `<button class="chip ${ui.storia === k ? 'on' : ''}" data-storia="${k}">${l}</button>`).join('')}</div>`;
+  let body = '';
+  if (ui.storia === 'main' || ui.storia === 'opt') {
+    const pool = ui.storia === 'main' ? mainMissions() : optMissions();
+    const cur = currentChapter();
+    body = chapters().map((c) => {
+      const list = pool.filter((m) => m.chapter === c.n);
+      if (!list.length) return '';
+      const done = list.filter((m) => S.missions[missionId(m)]).length;
+      const isCur = ui.storia === 'main' && c.n === cur;
+      const open = ui.openCh != null ? ui.openCh === c.n : isCur;
+      return `
+      <details class="chapter ${isCur ? 'current' : ''} ${done === list.length ? 'done' : ''}" data-ch="${c.n}" ${open ? 'open' : ''}>
+        <summary>
+          <span class="ch-num">${c.n === 0 ? 'P' : c.n}</span>
+          <span class="ch-meta"><strong>${esc(c.title || chapterLabel(c.n))}</strong>
+            <span class="muted small">${esc(chapterLabel(c.n))}${isCur ? ' · <span style="color:var(--pink)">sei qui</span>' : ''}</span>
+            <span class="bar"><span style="width:${pct(done, list.length)}%"></span></span></span>
+          <span class="ch-count">${done}/${list.length}</span>
+        </summary>
+        <div class="list">${list.map((m) => missionRow(m, 'm')).join('')}</div>
+      </details>`;
+    }).join('') || '<div class="empty">Nessuna missione in elenco.</div>';
+  } else {
+    const isStr = ui.storia === 'strangers';
+    const list = arr(isStr ? D.missions?.strangers : D.missions?.activities);
+    const prefix = isStr ? 's' : 'a';
+    const done = list.filter((m) => S.missions[missionId(m, prefix)]).length;
+    body = `
+      <p class="section-sub">${done}/${list.length} completate · <a href="${isStr ? LINKS.strangers : LINKS.activities}" target="_blank" rel="noopener">elenco completo su GTABase ↗</a></p>
+      <div class="card" style="padding:0"><div class="list" style="border-top:0">${list.map((m) => missionRow(m, prefix)).join('') || '<div class="empty">Nessuna voce.</div>'}</div></div>`;
+  }
+  return `
+  <h2 class="section-title">Storia</h2>
+  <p class="section-sub">Tocca il quadrato per segnare una missione. Fonte: <a href="${LINKS.missions}" target="_blank" rel="noopener">GTABase ↗</a></p>
+  ${chips}${body}${foot()}`;
+}
+
+function viewTrofei() {
+  const list = trophyList();
+  const grades = ['platinum', 'gold', 'silver', 'bronze'];
+  const gLabel = { platinum: 'Platino', gold: 'Oro', silver: 'Argento', bronze: 'Bronzo' };
+  const gIcon = { platinum: '♛', gold: '★', silver: '★', bronze: '★' };
+  const counts = grades.map((g) => {
+    const all = list.filter((t) => t.grade === g);
+    const done = all.filter((t) => S.trophies[trophyId(t)]).length;
+    return `<div class="card"><div class="num g-${g}">${done}/${all.length}</div><div class="small muted">${gLabel[g]}</div></div>`;
+  }).join('');
+  const filters = [['todo', 'Da fare'], ['done', 'Ottenuti'], ['missable', 'Mancabili'], ['story', 'Storia'], ['all', 'Tutti']];
+  const f = ui.trofei;
+  const shown = list.filter((t) => {
+    const on = !!S.trophies[trophyId(t)];
+    if (f === 'todo') return !on;
+    if (f === 'done') return on;
+    if (f === 'missable') return t.missable;
+    if (f === 'story') return t.story;
+    return true;
+  });
+  const rows = shown.map((t) => {
+    const id = trophyId(t);
+    const on = !!S.trophies[id];
+    const tags = [
+      `<span class="pill g-${t.grade}">${gLabel[t.grade] || t.grade}</span>`,
+      t.missable ? '<span class="pill warn">Mancabile</span>' : '',
+      t.story ? `<span class="pill">Storia${t.chapter ? ` · cap. ${t.chapter}` : ''}</span>` : '',
+      t.hidden ? '<span class="pill">Nascosto</span>' : ''
+    ].join('');
+    return `
+    <div class="row ${on ? 'done' : ''}" id="r-${esc(id)}">
+      ${checkBtn('trophies', id, on, `Segna ${t.name} come ottenuto`)}
+      <span class="tro-ico g-${t.grade}">${t.img ? img(t.img, '', t.name) : gIcon[t.grade] || '★'}</span>
+      <div class="rmain">
+        <div class="rname">${esc(t.name)}${t.nameEn && t.nameEn !== t.name ? ` <span class="en">${esc(t.nameEn)}</span>` : ''}</div>
+        <div class="small" style="margin-top:2px">${esc(t.req)}</div>
+        ${t.tip ? `<div class="small muted" style="margin-top:2px">💡 ${esc(t.tip)}</div>` : ''}
+        <div class="rsub" style="margin-top:6px">${tags}</div>
+      </div>
+    </div>`;
+  }).join('');
+  return `
+  <h2 class="section-title">Trofei PS5</h2>
+  <p class="section-sub">${list.filter((t) => S.trophies[trophyId(t)]).length} di ${list.length} ottenuti · <a href="${LINKS.trophies}" target="_blank" rel="noopener">guida GTABase ↗</a></p>
+  <div class="tro-counts">${counts}</div>
+  <div class="chips">${filters.map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-trofei="${k}">${l}</button>`).join('')}</div>
+  <div class="card" style="padding:0"><div class="list" style="border-top:0">${rows || '<div class="empty">Niente qui.</div>'}</div></div>
+  ${foot()}`;
+}
+
+function clGrouped(cl, rowFn) {
+  const groups = {};
+  cl.forEach((c) => { (groups[c.group || 'Altro'] ||= []).push(c); });
+  return Object.entries(groups).map(([g, list]) => {
+    const p = list.reduce((a, c) => a + (parseFloat(c.pct) || 0), 0);
+    return `<div class="map-group"><h3>${esc(g)}${p ? ` · ${Math.round(p)}%` : ''}</h3>
+      <div class="card" style="padding:0"><div class="list" style="border-top:0">${list.map(rowFn).join('')}</div></div></div>`;
+  }).join('') || '<div class="empty">Nessuna categoria.</div>';
+}
+
+function viewMappa() {
+  const cats = arr(D.map?.categories);
+  const groups = {};
+  cats.forEach((c) => { (groups[c.group || 'Altro'] ||= []).push(c); });
+  const groupHtml = Object.entries(groups).map(([g, list]) => `
+    <div class="map-group">
+      <h3>${esc(g)}</h3>
+      <div class="map-links">${list.map((c) => `<a href="${esc(c.url || LINKS.map)}" target="_blank" rel="noopener">${esc(c.name)}${c.count ? ` <span class="n">${c.count}</span>` : ''}</a>`).join('')}</div>
+    </div>`).join('');
+
+  const cl = checklistList();
+  const clRows = (c) => {
+    const k = slug(c.cat);
+    const tot = isStory(c) ? mainMissions().length : Number(c.count) || 0;
+    const v = Math.min(clValue(c), tot || Infinity);
+    const step = isMoney(c) ? 5000 : 1;
+    const fmt = (n) => (isMoney(c) ? money(n) : n);
+    return `
+    <div class="row ${tot && v >= tot ? 'done' : ''}">
+      <div class="rmain"><div class="rname">${esc(c.cat)}</div>
+        <div class="rsub">${c.pct ? `<span class="pill">${esc(c.pct)}${/%/.test(c.pct) ? '' : '%'} del 100%</span>` : ''}${c.note ? `<span>${esc(c.note)}</span>` : ''}</div>
+        ${tot ? `<div class="bar" style="height:5px;margin-top:6px"><span style="width:${pct(v, tot)}%"></span></div>` : ''}
+      </div>
+      ${isStory(c) ? `<div class="counter"><span class="val">${v}/${tot}</span></div>` : `<div class="counter">
+        <button data-cl="${esc(k)}" data-d="-${step}" aria-label="Meno">−</button>
+        <span class="val">${fmt(v)}${tot ? `<br><span class="muted small">di ${fmt(tot)}</span>` : ''}</span>
+        <button data-cl="${esc(k)}" data-d="${step}" data-max="${tot}" aria-label="Più">+</button>
+      </div>`}
+    </div>`;
+  };
+
+  return `
+  <section class="map-hero">
+    ${sunsetArt('scene map-scene')}
+    <div class="eyebrow">Leonida · Vice City</div>
+    <h2>Mappa interattiva</h2>
+    <p class="muted" style="max-width:520px">La mappa completa di GTABase, con filtri per ogni categoria. Si apre in una nuova scheda.</p>
+    <div class="btn-row" style="margin-top:14px">
+      <a class="btn primary" href="${LINKS.map}" target="_blank" rel="noopener">Apri la mappa ↗</a>
+      <a class="btn" href="${LINKS.locations}" target="_blank" rel="noopener">Guida alle posizioni ↗</a>
+    </div>
+  </section>
+  ${cats.length ? `<h2 class="section-title" style="margin-top:22px">Filtri diretti</h2><p class="section-sub">Ogni bottone apre la mappa già filtrata.</p>${groupHtml}` : ''}
+  <h2 class="section-title" style="margin-top:22px">Checklist 100%</h2>
+  <p class="section-sub">Conta quello che trovi. <a href="${LINKS.checklist}" target="_blank" rel="noopener">Checklist GTABase ↗</a></p>
+  ${clGrouped(cl, clRows)}
+  ${foot()}`;
+}
+
+const FACT_SKIP = new Set(['name', 'cat', 'url', 'img', 'note', 'id']);
+const FACT_LABEL = { manufacturer: 'Marca', price: 'Prezzo', topSpeed: 'Vel. max', top_speed: 'Vel. max', speed: 'Vel.', seats: 'Posti', genre: 'Genere', host: 'DJ', dj: 'DJ', type: 'Tipo', location: 'Zona', class: 'Classe', damage: 'Danno', capacity: 'Capienza', income: 'Rendita', affiliation: 'Gruppo', role: 'Ruolo', voice: 'Voce' };
+function facts(o) {
+  return Object.entries(o)
+    .filter(([k, v]) => !FACT_SKIP.has(k) && v !== '' && v != null && typeof v !== 'object')
+    .slice(0, 3)
+    .map(([k, v]) => `${esc(FACT_LABEL[k] || k)}: ${esc(v)}`)
+    .join(' · ');
+}
+
+function viewDb() {
+  const sec = DB_SECTIONS.find((s) => s.key === ui.db) || DB_SECTIONS[0];
+  const chipsHtml = `<div class="chips">${DB_SECTIONS.map((s) => `<button class="chip ${s.key === sec.key ? 'on' : ''}" data-db="${s.key}">${s.label}${s.linkOnly ? ' ↗' : ` <span class="muted">${arr(D[s.key]).length}</span>`}</button>`).join('')}</div>`;
+  if (sec.linkOnly) {
+    const mapCats = arr(D.map?.categories).filter((c) => c.group === (sec.key === 'weapons' ? 'Armi e oggetti' : 'Veicoli'));
+    return `
+  <h2 class="section-title">Database</h2>
+  <p class="section-sub">${esc(sec.label)} · consultabili su GTABase</p>
+  ${chipsHtml}
+  <a class="card poster" href="${sec.url}" target="_blank" rel="noopener">
+    ${sunsetArt('scene')}
+    <div class="eyebrow">GTABase</div>
+    <h2>${esc(sec.label)}</h2>
+    <p>${esc(sec.linkOnly)}</p>
+    <span class="btn primary" style="margin-top:12px">Apri il database ↗</span>
+  </a>
+  ${mapCats.length && sec.key !== 'animals' ? `<div class="map-group"><h3>Sulla mappa</h3><div class="map-links">${mapCats.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}${c.count ? ` <span class="n">${c.count}</span>` : ''}</a>`).join('')}</div></div>` : ''}
+  ${foot()}`;
+  }
+  const all = arr(D[sec.key]);
+  const q = ui.dbq.trim().toLowerCase();
+  const cats = [...new Set(all.map((x) => x.cat).filter(Boolean))];
+  const list = all.filter((x) => !q || `${x.name} ${x.cat} ${x.note || ''} ${x.manufacturer || ''}`.toLowerCase().includes(q));
+  const cards = list.map((x) => `
+    <article class="card mcard">
+      <div class="mimg"><span class="ph">${esc((x.name || '?').slice(0, 2))}</span>${img(x.img, '', x.name)}</div>
+      <div class="mbody">
+        <div class="mname">${esc(x.name)}</div>
+        ${x.cat ? `<div><span class="pill pink">${esc(x.cat)}</span></div>` : ''}
+        <div class="facts">${facts(x)}</div>
+        ${x.note ? `<div class="facts">${esc(x.note)}</div>` : ''}
+        ${x.url ? `<a class="mlink" href="${esc(x.url)}" target="_blank" rel="noopener">Scheda GTABase ↗</a>` : ''}
+      </div>
+    </article>`).join('');
+  return `
+  <h2 class="section-title">Database</h2>
+  <p class="section-sub">${all.length} voci in ${esc(sec.label.toLowerCase())}${cats.length ? ` · ${cats.length} categorie` : ''} · <a href="${sec.url}" target="_blank" rel="noopener">GTABase ↗</a></p>
+  ${chipsHtml}
+  <input class="filter-input" id="dbFilter" type="search" placeholder="Filtra ${esc(sec.label.toLowerCase())}…" value="${esc(ui.dbq)}">
+  <div class="grid grid-3" id="dbGrid" style="margin-top:12px">${cards || '<div class="empty">Nessun risultato.</div>'}</div>
+  ${foot()}`;
+}
+
+function viewTrucchi() {
+  const c = D.cheats || {};
+  const all = arr(c.list || c);
+  const cats = [...new Set(all.map((x) => x.cat).filter(Boolean))];
+  const list = all.filter((x) => ui.cheat === 'all' || x.cat === ui.cheat);
+  const ctl = D.controls || {};
+  const table = (rows) => `<table class="ctl">${arr(rows).map((r) => `<tr><td>${esc(r.action)}</td><td>${psSeq(String(r.button).split(/\s*\+\s*|\s*\/\s*/))}</td></tr>`).join('')}</table>`;
+  return `
+  ${codesBlock()}
+  <h2 class="section-title" style="margin-top:22px">Trucchi PS5</h2>
+  <p class="section-sub">Inserisci la sequenza durante il gioco. <a href="${LINKS.cheats}" target="_blank" rel="noopener">GTABase ↗</a></p>
+  ${c.note ? `<div class="card warn-card" style="margin-bottom:12px"><strong>⚠ Attenzione</strong><p class="small" style="margin:4px 0 0">${esc(c.note)}</p></div>` : ''}
+  <div class="chips">${[['all', 'Tutti'], ...cats.map((k) => [k, k])].map(([k, l]) => `<button class="chip ${ui.cheat === k ? 'on' : ''}" data-cheat="${esc(k)}">${esc(l)}</button>`).join('')}</div>
+  <div class="grid grid-2">
+    ${list.map((x) => `
+      <div class="card">
+        <h3>${esc(x.name)}</h3>
+        ${x.effect ? `<div class="small muted">${esc(x.effect)}</div>` : ''}
+        ${x.ps5 && arr(x.ps5).length ? psSeq(x.ps5) : ''}
+        ${x.unlock ? `<div class="small muted" style="margin-top:8px">🔓 ${esc(x.unlock)}</div>` : ''}
+      </div>`).join('') || '<div class="empty">Nessun trucco in elenco.</div>'}
+  </div>
+  ${arr(ctl.onfoot).length || arr(ctl.vehicle).length ? `
+  <h2 class="section-title" style="margin-top:22px">Comandi</h2>
+  <p class="section-sub"><a href="${LINKS.controls}" target="_blank" rel="noopener">Guida completa ai comandi ↗</a></p>
+  <div class="grid grid-2">
+    <div class="card"><h3>A piedi</h3>${table(ctl.onfoot)}</div>
+    <div class="card"><h3>Alla guida</h3>${table(ctl.vehicle)}</div>
+  </div>` : ''}
+  ${foot()}`;
+}
+
+function codesBlock() {
+  const c = D.codes;
+  if (!c) return '';
+  const safe = arr(D.map?.categories).find((m) => /feature=safe$/.test(m.url));
+  return `
+  <h2 class="section-title">Codici casseforti</h2>
+  <p class="section-sub">${esc(c.note)}</p>
+  <div class="grid grid-2">
+    ${arr(c.list).map((x) => `
+      <div class="card code-card" id="code-${slug(x.name)}">
+        <div><div class="small muted">${esc(x.type)}</div><h3>${esc(x.name)}</h3></div>
+        <div class="code">${esc(x.code)}</div>
+      </div>`).join('')}
+  </div>
+  <div class="btn-row" style="margin-top:10px">
+    ${safe ? `<a class="btn" href="${esc(safe.url)}" target="_blank" rel="noopener">Casseforti sulla mappa${safe.count ? ` (${safe.count})` : ''} ↗</a>` : ''}
+    ${arr(c.sources).map((u, i) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Fonte ${i + 1} ↗</a>`).join('')}
+  </div>`;
+}
+
+function foot() {
+  return `<p class="foot">Dati e immagini: <a href="${LINKS.hub}" target="_blank" rel="noopener">GTABase.com</a> · App personale non ufficiale, non affiliata a Rockstar Games.</p>`;
+}
+
+/* ---------- router ---------- */
+const VIEWS = { home: viewHome, storia: viewStoria, trofei: viewTrofei, mappa: viewMappa, db: viewDb, trucchi: viewTrucchi };
+function route() {
+  const [tab] = (location.hash.slice(1) || 'home').split('/');
+  const t = VIEWS[tab] ? tab : 'home';
+  document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.tab === t));
+  render(t);
+}
+function render(t = (location.hash.slice(1) || 'home').split('/')[0]) {
+  const view = $('#view');
+  const y = window.scrollY;
+  view.innerHTML = (VIEWS[t] || viewHome)();
+  return y;
+}
+function rerender() {
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', (e) => {
+  const tg = e.target.closest('[data-toggle]');
+  if (tg) {
+    const store = S[tg.dataset.toggle];
+    const id = tg.dataset.id;
+    if (store[id]) delete store[id]; else store[id] = true;
+    save();
+    rerender();
+    return;
+  }
+  const el = e.target.closest('[data-storia],[data-trofei],[data-db],[data-cl],[data-act],[data-cheat]');
+  if (!el) return;
+  if (el.dataset.storia) { ui.storia = el.dataset.storia; ui.openCh = null; rerender(); }
+  else if (el.dataset.trofei) { ui.trofei = el.dataset.trofei; if (location.hash !== '#trofei') return; rerender(); }
+  else if (el.dataset.cheat) { ui.cheat = el.dataset.cheat; rerender(); }
+  else if (el.dataset.db) { ui.db = el.dataset.db; ui.dbq = ''; rerender(); }
+  else if (el.dataset.cl) {
+    const k = el.dataset.cl;
+    const max = Number(el.dataset.max) || Infinity;
+    S.checklist[k] = Math.max(0, Math.min(max, (Number(S.checklist[k]) || 0) + Number(el.dataset.d)));
+    save();
+    rerender();
+  } else if (el.dataset.act === 'export') exportState();
+  else if (el.dataset.act === 'reset') {
+    if (confirm('Azzerare i progressi e ripartire dall\'inizio del capitolo 3?')) {
+      S = { missions: {}, trophies: {}, checklist: {}, seeded: false };
+      seed();
+      rerender();
+      toast('Progressi azzerati');
+    }
+  }
+});
+document.addEventListener('toggle', (e) => {
+  if (e.target.matches?.('details.chapter') && e.target.open) ui.openCh = Number(e.target.dataset.ch);
+}, true);
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'dbFilter') {
+    ui.dbq = e.target.value;
+    const pos = e.target.selectionStart;
+    rerender();
+    const f = $('#dbFilter');
+    f.focus();
+    f.setSelectionRange(pos, pos);
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.act === 'import') importState(e.target.files[0]);
+});
+
+function exportState() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `kings-board-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function importState(file) {
+  if (!file) return;
+  file.text().then((txt) => {
+    const s = JSON.parse(txt);
+    if (!s || typeof s !== 'object' || !s.missions) throw new Error('bad');
+    S = { missions: {}, trophies: {}, checklist: {}, ...s, seeded: true };
+    save();
+    rerender();
+    toast('Backup importato');
+  }).catch(() => toast('File non valido'));
+}
+
+/* ---------- search ---------- */
+const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function searchIndex() {
+  const out = [];
+  const add = (o) => out.push({ ...o, hay: norm(`${o.kind} ${o.name} ${o.extra || ''} ${o.kw || ''}`) });
+  arr(D.missions?.main).forEach((m) => add({ kind: m.optional ? 'Missione opz.' : 'Missione', name: m.name, extra: `${chapterLabel(m.chapter)} ${m.giver || ''} ${m.note || ''}`, kw: 'missione storia', go: () => { ui.storia = m.optional ? 'opt' : 'main'; ui.openCh = m.chapter; return ['storia', `r-${missionId(m)}`]; } }));
+  arr(D.missions?.strangers).forEach((m) => add({ kind: 'Strangers', name: m.name, extra: `${m.giver || ''} ${m.note || ''}`, kw: 'missione secondaria', go: () => { ui.storia = 'strangers'; return ['storia', `r-${missionId(m, 's')}`]; } }));
+  arr(D.missions?.activities).forEach((m) => add({ kind: 'Attività', name: m.name, extra: m.note, kw: 'attivita secondaria', go: () => { ui.storia = 'act'; return ['storia', `r-${missionId(m, 'a')}`]; } }));
+  trophyList().forEach((t) => add({ kind: 'Trofeo', name: t.name, extra: `${t.nameEn || ''} · ${t.req}`, kw: 'trofeo trofei', go: () => { ui.trofei = 'all'; return ['trofei', `r-${trophyId(t)}`]; } }));
+  arr(D.codes?.list).forEach((c) => add({ kind: 'Codice', name: c.name, code: c.code, extra: `${c.type} ${c.code}`, kw: 'codice codici cassaforte casseforti combinazione safe', go: () => ['trucchi', `code-${slug(c.name)}`] }));
+  arr(D.cheats?.list).forEach((c) => add({ kind: 'Trucco', name: c.name, extra: `${c.cat || ''} · ${c.effect || ''}`, kw: 'trucco trucchi cheat codice', go: () => { ui.cheat = 'all'; return ['trucchi', null]; } }));
+  arr(D.map?.categories).forEach((c) => add({ kind: 'Mappa', name: c.name, extra: `${c.group}${c.count ? ` · ${c.count} punti` : ''}`, kw: 'mappa luogo luoghi dove posizione', url: c.url }));
+  checklistList().forEach((c) => add({ kind: '100%', name: c.cat, extra: c.note, kw: 'collezionabili checklist completamento', go: () => ['mappa', null] }));
+  DB_SECTIONS.filter((s) => !s.linkOnly).forEach((s) => arr(D[s.key]).forEach((x) => add({ kind: s.one || s.label, name: x.name, extra: x.note || x.cat, kw: s.label, url: x.url, go: () => { ui.db = s.key; ui.dbq = x.name; return ['db', null]; } })));
+  DB_SECTIONS.filter((s) => s.linkOnly).forEach((s) => add({ kind: 'Database', name: `${s.label} (GTABase)`, extra: s.linkOnly, kw: s.key, url: s.url }));
+  return out;
+}
+let IDX = [];
+function doSearch(q) {
+  const box = $('#searchResults');
+  const terms = norm(q).split(/\s+/).filter(Boolean);
+  if (!terms.length || norm(q).length < 2) { box.innerHTML = ''; box.hidden = true; return; }
+  const scored = [];
+  IDX.forEach((r, i) => {
+    if (!terms.every((t) => r.hay.includes(t))) return;
+    const n = norm(r.name);
+    const score = terms.reduce((a, t) => a + (n.startsWith(t) ? 3 : n.includes(t) ? 2 : 0), 0);
+    scored.push([score, i]);
+  });
+  scored.sort((a, b) => b[0] - a[0]);
+  box.hidden = false;
+  box.innerHTML = scored.slice(0, 50).map(([, i]) => {
+    const r = IDX[i];
+    const href = r.go ? '#' : r.url;
+    return `<a href="${esc(href)}" data-sr="${i}" ${r.go ? '' : 'target="_blank" rel="noopener"'}>
+      <span class="kind">${esc(r.kind)}</span>
+      <span class="sr-main"><span class="sr-name">${esc(r.name)}</span>${r.extra ? `<span class="sr-extra">${esc(r.extra)}</span>` : ''}</span>
+      ${r.code ? `<span class="code sm">${esc(r.code)}</span>` : r.go ? '' : '<span class="muted">↗</span>'}
+    </a>`;
+  }).join('') || '<div class="empty">Nessun risultato. Prova con un nome di missione, personaggio, luogo o "cassaforte".</div>';
+}
+const sInput = $('#searchInput');
+sInput.addEventListener('input', (e) => doSearch(e.target.value));
+sInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { sInput.value = ''; doSearch(''); sInput.blur(); } });
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-wrap')) $('#searchResults').hidden = true;
+});
+sInput.addEventListener('focus', () => doSearch(sInput.value));
+$('#searchResults').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-sr]');
+  if (!a) return;
+  const r = IDX[Number(a.dataset.sr)];
+  if (!r.go) return; // external link opens normally
+  e.preventDefault();
+  const [tab, rowId] = r.go();
+  $('#searchResults').hidden = true;
+  sInput.blur();
+  if (location.hash !== `#${tab}`) location.hash = tab; else rerender();
+  setTimeout(() => {
+    const row = rowId && document.getElementById(rowId);
+    if (row) { row.scrollIntoView({ block: 'center', behavior: 'smooth' }); row.classList.add('flash'); }
+    else window.scrollTo(0, 0);
+  }, 80);
+});
+
+/* ---------- boot ---------- */
+async function boot() {
+  $('#view').innerHTML = '<div class="empty">Caricamento…</div>';
+  await Promise.all(FILES.map(async (f) => {
+    try {
+      const r = await fetch(`data/${f}.json`);
+      if (r.ok) D[f] = await r.json();
+    } catch (e) { /* missing file: section stays empty */ }
+  }));
+  seed();
+  IDX = searchIndex();
+  window.addEventListener('hashchange', () => { $('#searchResults').hidden = true; window.scrollTo(0, 0); route(); });
+  route();
+}
+boot();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}

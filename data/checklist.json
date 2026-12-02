@@ -1,0 +1,282 @@
+[
+ {
+  "cat": "Missioni della storia principale",
+  "count": 109,
+  "of": 109,
+  "pct": "50%",
+  "group": "Storia",
+  "note": "Tutte le missioni fino ai titoli di coda."
+ },
+ {
+  "cat": "Attività facoltative",
+  "count": 100,
+  "of": null,
+  "pct": "6%",
+  "group": "Compiti",
+  "note": "Missioni secondarie, consegne, meditazioni: tutto conta."
+ },
+ {
+  "cat": "Operazioni delle gang",
+  "count": 39,
+  "of": 39,
+  "pct": "3%",
+  "group": "Compiti",
+  "note": "Icone gialle: saccheggia ogni oggetto di valore."
+ },
+ {
+  "cat": "Lavori in banca",
+  "count": 22,
+  "of": 22,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "Dopo Verifica del credito nel Capitolo 3."
+ },
+ {
+  "cat": "Prestiti a breve termine",
+  "count": 7,
+  "of": 7,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "Icona mano verde, sbloccati con le banche."
+ },
+ {
+  "cat": "Smash 'N' Grab",
+  "count": 34,
+  "of": 35,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "Banchi dei pegni e gioiellerie, svuota anche la cassaforte."
+ },
+ {
+  "cat": "Stick Up",
+  "count": 50,
+  "of": 91,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "Rapine lampo a minimarket e negozi diversi."
+ },
+ {
+  "cat": "Stupefacenti ricettati ($)",
+  "count": 100000,
+  "of": null,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "Vendi la droga delle gang ai ricettatori."
+ },
+ {
+  "cat": "Gioielli ricettati ($)",
+  "count": 100000,
+  "of": null,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "Rivendi i gioielli rubati nelle gioiellerie."
+ },
+ {
+  "cat": "Banconote segnate ricettate ($)",
+  "count": 250000,
+  "of": null,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "Serve il Dye Pack Jammer dal Capitolo 3."
+ },
+ {
+  "cat": "Caveau bancari",
+  "count": 8,
+  "of": 8,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "Segui i furgoni blindati; sbloccati nel Capitolo 4."
+ },
+ {
+  "cat": "Veicoli ricettati ($)",
+  "count": 200000,
+  "of": null,
+  "pct": "2%",
+  "group": "Compiti",
+  "note": "La lista di Randy è il metodo più rapido."
+ },
+ {
+  "cat": "Set di tesori di Kenton",
+  "count": 5,
+  "of": 7,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Tutti e 7 servono per le scoperte subacquee."
+ },
+ {
+  "cat": "Set di carte collezionabili",
+  "count": 15,
+  "of": 18,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "480 carte in totale, divise in 18 set."
+ },
+ {
+  "cat": "Luoghi WAiNK",
+  "count": 100,
+  "of": null,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Monumenti e punti d'interesse da scansionare col telefono."
+ },
+ {
+  "cat": "Scoperte subacquee",
+  "count": 33,
+  "of": 33,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Coincidono con i relitti dei tesori di Kenton."
+ },
+ {
+  "cat": "Riviste, libri e fumetti",
+  "count": 30,
+  "of": 34,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Contano solo le copie uniche."
+ },
+ {
+  "cat": "Meditazioni",
+  "count": 15,
+  "of": 18,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Meditare in coppia vale doppio."
+ },
+ {
+  "cat": "Fenicotteri della cocaina",
+  "count": 100,
+  "of": 125,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Becco bianco e nero: sparagli."
+ },
+ {
+  "cat": "Playlist uniche",
+  "count": 2,
+  "of": 2,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Si sbloccano scansionando poster specifici."
+ },
+ {
+  "cat": "Stili scoperti",
+  "count": 70,
+  "of": 79,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Tatuaggi da rivista e orologi di lusso."
+ },
+ {
+  "cat": "Gare uniche vinte",
+  "count": 30,
+  "of": 40,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Icone blu sulla mappa."
+ },
+ {
+  "cat": "Ori nelle Race Challenge",
+  "count": 10,
+  "of": 13,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Scegli le sfide più facili per l'oro."
+ },
+ {
+  "cat": "Ori al poligono di tiro",
+  "count": 42,
+  "of": 42,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Griffin (18) e Rodgers Ranch (24)."
+ },
+ {
+  "cat": "Videogiochi giocati",
+  "count": 4,
+  "of": 4,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Basta avviarli, poi puoi uscire."
+ },
+ {
+  "cat": "Avversari di biliardo battuti",
+  "count": 5,
+  "of": 7,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Si trovano in bar, taverne e caffè."
+ },
+ {
+  "cat": "Campi da minigolf",
+  "count": 2,
+  "of": 3,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "I campi da golf veri non contano."
+ },
+ {
+  "cat": "Canestri da basket",
+  "count": 90,
+  "of": 100,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Un canestro per ogni postazione diversa."
+ },
+ {
+  "cat": "Prove a tempo con drone",
+  "count": 42,
+  "of": 42,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "14 località Top Fun, 3 prove ciascuna."
+ },
+ {
+  "cat": "Acrobazie",
+  "count": 300,
+  "of": 397,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Voli sotto i ponti sono i più veloci."
+ },
+ {
+  "cat": "Sfide",
+  "count": 70,
+  "of": 80,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "8 categorie da 10, lasciale per ultime."
+ },
+ {
+  "cat": "Mazzi bersaglio di Bret",
+  "count": 15,
+  "of": 15,
+  "pct": "1%",
+  "group": "Esplorazione e attività",
+  "note": "Caccia esclusiva di Jason."
+ },
+ {
+  "cat": "Veicoli base scansionati",
+  "count": 200,
+  "of": 277,
+  "pct": "1%",
+  "group": "Scoperta",
+  "note": "Usa l'app WAiNK; barche e aerei inclusi."
+ },
+ {
+  "cat": "Armi standard trovate",
+  "count": 50,
+  "of": 66,
+  "pct": "1%",
+  "group": "Scoperta",
+  "note": "Basta impugnare ogni arma una volta."
+ },
+ {
+  "cat": "Animali studiati",
+  "count": 100,
+  "of": 255,
+  "pct": "1%",
+  "group": "Scoperta",
+  "note": "Studiali col binocolo, senza cacciarli."
+ }
+]

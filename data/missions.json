@@ -1,0 +1,1921 @@
+{
+ "chapters": [
+  {
+   "n": 0,
+   "title": "Prologo"
+  },
+  {
+   "n": 1,
+   "title": "Proprio come il paradiso"
+  },
+  {
+   "n": 2,
+   "title": "Paradiso perduto"
+  },
+  {
+   "n": 3,
+   "title": "Tette Culo Droga Soldi"
+  },
+  {
+   "n": 4,
+   "title": "Vice City, Baby"
+  },
+  {
+   "n": 5,
+   "title": "In cima al mondo, Ma"
+  }
+ ],
+ "main": [
+  {
+   "n": 1,
+   "name": "Prologo",
+   "chapter": 0,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/missioni/gta-6/prologo",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "name": "Sono andato a pescare.",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Cal Hampton",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/sono-andato-a-pescare",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "name": "Preparati",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Jason Duval",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/gear-up",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "name": "Attenzione indesiderata",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Cal Hampton",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/attenzione-indesiderata",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "name": "Costi di laboratorio",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Brian Heder",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/spese-di-laboratorio",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 6,
+   "name": "Tubature",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Brian Heder, Mandy",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/tubature",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 7,
+   "name": "Solo un graffio",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Jason Duval",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/solo-un-graffio",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Prendi il rum di Shirley",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Shirley",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/prendi-il-rum-di-shirley",
+   "img": "",
+   "note": "Mancabile: va completata entro il capitolo"
+  },
+  {
+   "n": null,
+   "name": "Rubare lo scooter",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Shirley",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/rubare-lo-scooter",
+   "img": "",
+   "note": "Mancabile: va completata entro il capitolo"
+  },
+  {
+   "n": 8,
+   "name": "Ehi Arnold!",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Brian Heder",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/hey-arnold",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "name": "Sogni d'isola",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Kenton Rees",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/sogni-sullisola",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "name": "Feng Shui",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Cal Hampton",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/feng-shui",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Ritira la spesa",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/ritira-la-spesa",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Comprare fiori",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/comprare-fiori",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Acquista una collana Lucia",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/comprare-una-collana-a-lucia",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Prendi il taglio",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/get-the-chop",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Ottieni gli abiti di Lucia",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/ottieni-i-vestiti-di-lucia",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Cattura un pesce più grande",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Cal Hampton",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/prendi-un-pesce-piu-grande",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "name": "Ritorno a casa",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/tornando-a-casa",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 12,
+   "name": "Pulire dopo Donnie",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Donnie",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/pulire-dopo-donnie",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 13,
+   "name": "Buck Me",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/buck-me",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 14,
+   "name": "I piedi per terra",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Brian Heder",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/con-i-piedi-per-terra",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Medita con Lucia",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/medita-con-lucia",
+   "img": "",
+   "note": "Mancabile: va completata entro il capitolo"
+  },
+  {
+   "n": null,
+   "name": "Ritrova i farmaci smarriti",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Brian Heder, Donnie",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/trova-le-droghe-perdute",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 15,
+   "name": "Deposita contanti su BuckMe",
+   "chapter": 1,
+   "optional": false,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/deposita-contanti-in-buckme",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 16,
+   "name": "Risparmia per il futuro",
+   "chapter": 1,
+   "optional": false,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/salva-per-il-futuro",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 17,
+   "name": "Rilascio giornaliero",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Mattia Tauro",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/uscita-giornaliera",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Uscita",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/uscita",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 18,
+   "name": "Cieli sereni",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Brian Heder, Donnie",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/cieli-sereni",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 19,
+   "name": "Costruire una vita",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/costruire-una-vita",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Suona il campanello!",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Cal Hampton",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/suona-la-campana",
+   "img": "",
+   "note": "Mancabile: va completata entro il capitolo"
+  },
+  {
+   "n": 20,
+   "name": "Sommerso",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Brian Heder",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/sommerso",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "name": "Don Gone",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Brian Heder",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/don-gone",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "I farmaci smarriti di Donnie",
+   "chapter": 1,
+   "optional": true,
+   "giver": "Brian Heder",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/la-droga-persa-di-donnie",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 22,
+   "name": "Ricalibrazione",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/ricalibrazione",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 23,
+   "name": "Trappola per turisti",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Lucia Caminos, Mattia Tauro",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/trappola-per-turisti",
+   "img": "",
+   "note": "Ultima del capitolo, poi non si torna indietro"
+  },
+  {
+   "n": 24,
+   "name": "Casa dolce casa",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/casa-dolce-casa",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 25,
+   "name": "Tempo di dimissione",
+   "chapter": 1,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/tempo-di-scarico",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 26,
+   "name": "Cosa c'è nella borsa?",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/cosa-ce-nella-borsa",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 27,
+   "name": "Avvocato per il recupero di ambulanze",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/ambulanza-inseguitrice",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 28,
+   "name": "Gioca a fare l'infermiera",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Jason Duval",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/prenditi-cura-di-jason",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 29,
+   "name": "Supplemento per il pernottamento",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Linda",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/costi-notturni",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 30,
+   "name": "Mi sono appena trasferito",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/si-e-appena-trasferito",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 31,
+   "name": "Viaggio tra ragazze",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Vicki",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/viaggio-tra-ragazze",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Prendi una pistola",
+   "chapter": 2,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/raccogli-una-pistola",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 32,
+   "name": "Mosè",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Mosé",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/moses",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 33,
+   "name": "Nuovo look",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/nuovo-look",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 34,
+   "name": "Che aspetto ho?",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/come-mi-vedo",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 35,
+   "name": "Hai delle pillole?",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Schiacciata",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/fornitore-di-antidolorifici",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 36,
+   "name": "Guida quotidiana",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Mosé",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/autista-giornaliero",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 37,
+   "name": "Pagamenti in ritardo",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Linda",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/pagamenti-in-ritardo",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 38,
+   "name": "Schiacciata",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Schiacciata",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/schiacciata",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 39,
+   "name": "Corsa mattutina",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/corsa-della-colazione",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 40,
+   "name": "Pausa caffè",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/pausa-caffe",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Thrillbillies",
+   "chapter": 2,
+   "optional": true,
+   "giver": "Billy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/thrillbillies",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Ruota il polso, schiaccia, afferra",
+   "chapter": 2,
+   "optional": true,
+   "giver": "Billy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/torsione-del-polso-schianto-presa",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Hit Avery Pawn",
+   "chapter": 2,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/colpisci-il-pedone-di-avery",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Hit Kingpin Bowling",
+   "chapter": 2,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/colpisci-il-bowling-del-kingpin",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Veicolo sequestrato",
+   "chapter": 2,
+   "optional": true,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/veicolo-sequestrato",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 41,
+   "name": "Preparati per Vice City",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/prepararsi-per-vice-city",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 42,
+   "name": "Piacere pomeridiano",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Vicki",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/delizia-pomeridiana",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 43,
+   "name": "Checkout",
+   "chapter": 2,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/controllare",
+   "img": "",
+   "note": "Ultima del capitolo, poi non si torna indietro"
+  },
+  {
+   "n": 44,
+   "name": "Benvenuti a Vice City.",
+   "chapter": 3,
+   "optional": false,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/benvenuti-a-vice-city",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 45,
+   "name": "Scelta del rivenditore",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Sacerdote Dre'Quan",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/scelta-del-concessionario",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 46,
+   "name": "Incontra gli Heder",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Brian Heder",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/incontra-gli-headliner",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 47,
+   "name": "Provenienza dubbia",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/provenienza-dubbia",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 48,
+   "name": "La mamma sa sempre cosa è meglio.",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Mia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/mami-sa-il-fatto-suo",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Ottieni le tue ruote",
+   "chapter": 3,
+   "optional": true,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/prendi-le-tue-ruote",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 49,
+   "name": "Tyrone",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Tyrone",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/tyrone",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 50,
+   "name": "Vieni qui, Micetta Micetta",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Tyrone",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/qui-micetto-micetto",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 51,
+   "name": "Invia denaro a Lorena",
+   "chapter": 3,
+   "optional": false,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/invia-denaro-a-lorena",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 52,
+   "name": "Servizio auto",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/servizio-auto",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 53,
+   "name": "Invia più soldi a Lorena",
+   "chapter": 3,
+   "optional": false,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/invia-piu-soldi-a-lorena",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 54,
+   "name": "Fatturazione principale",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Sacerdote Dre'Quan",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/fatturazione-principale",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 55,
+   "name": "Tempo di tette",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Boobie Ike",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/tempo-di-tette",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 56,
+   "name": "Offerte di lavoro presso Yasmani nel settore della gioielleria.",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Yasmani",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/lavori-presso-la-gioielleria-yasmanis",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 57,
+   "name": "Prime impressioni",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/prime-impressioni",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 58,
+   "name": "Colto di sorpresa",
+   "chapter": 3,
+   "optional": false,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/colto-di-sorpresa",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 59,
+   "name": "Traffico trasversale",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/traffico-in-citta",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 60,
+   "name": "Verifica del credito",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/controllo-del-credito",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 61,
+   "name": "Clonando chiavi, facendo soldi",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Randy",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/clonazione-chiavi-creazione-gs",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Corsa contro Yago",
+   "chapter": 3,
+   "optional": true,
+   "giver": "Yago",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/gara-contro-yago",
+   "img": "",
+   "note": "Mancabile: va completata entro il capitolo"
+  },
+  {
+   "n": 62,
+   "name": "Banca Nazionale Sinfrontera",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/sinfrontera-national-bank",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 63,
+   "name": "Esperto di sicurezza",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/esperto-di-sicurezza",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 64,
+   "name": "Pianificazione della rapina",
+   "chapter": 3,
+   "optional": false,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/pianificazione-rapina",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 65,
+   "name": "Cavalca o muori",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Sacerdote Dre'Quan",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/ride-or-die",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 66,
+   "name": "Proprietà aziendale",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Brian Heder",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/proprieta-aziendale",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 67,
+   "name": "L'anello mancante",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Andrea",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/the-missing-link",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 68,
+   "name": "Parola di sicurezza",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Nicole Park",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/parola-dordine",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 69,
+   "name": "Pidocchi",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Sacerdote Dre'Quan",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/pidocchi",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 70,
+   "name": "Immobili a South Leonida",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Mia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/immobili-a-south-leonida",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Prendi Shayna",
+   "chapter": 3,
+   "optional": true,
+   "giver": "Shayna",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/questa-e-una-chiamata-gratuita-da",
+   "img": "",
+   "note": "Mancabile: va completata entro il capitolo"
+  },
+  {
+   "n": 71,
+   "name": "Costi nascosti",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Karim",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/costi-nascosti",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 72,
+   "name": "Murato",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Boobie Ike",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/murato",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 73,
+   "name": "La rapina del cartello",
+   "chapter": 3,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/la-rapina-del-cartello",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 74,
+   "name": "Spiaggia sull'oceano",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/ocean-beach",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 75,
+   "name": "Un'altra vita",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/unaltra-vita",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Giornata in piscina",
+   "chapter": 4,
+   "optional": true,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/giornata-in-piscina",
+   "img": "",
+   "note": "Mancabile: va completata entro il capitolo"
+  },
+  {
+   "n": null,
+   "name": "Partecipa alla festa di Eddie Acosta",
+   "chapter": 4,
+   "optional": true,
+   "giver": "Eddie Acosta",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/partecipano-alla-festa-di-eddie-acosta",
+   "img": "",
+   "note": "Mancabile: va completata entro il capitolo"
+  },
+  {
+   "n": 77,
+   "name": "Auto aziendali",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Santino",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/auto-aziendali",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 78,
+   "name": "Rivolgiti a un avvocato",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Valentina",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/avvocato-su",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 79,
+   "name": "Festa scatenata",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Valentina",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/festa-sfrenata",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 80,
+   "name": "Sollevamento di carichi pesanti",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/sollevamento-pesi",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "È un appuntamento!",
+   "chapter": 4,
+   "optional": true,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/e-un-appuntamento",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 81,
+   "name": "Servizio fotografico",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Sacerdote Dre'Quan",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/servizio-fotografico",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "Cattivo guidatore!",
+   "chapter": 4,
+   "optional": true,
+   "giver": "Andrea",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/cattivo-guidatore",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 82,
+   "name": "Realizzare guadagni",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/facendo-progressi",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 83,
+   "name": "Troppi bagagli",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Andrea",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/troppi-bagagli",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 84,
+   "name": "Guardalo",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Sacerdote Dre'Quan",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/guardalo",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 85,
+   "name": "Iniezioni di denaro",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Nate",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/iniezioni-di-denaro",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 86,
+   "name": "Ora dei dilettanti",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Francisco \"Cisco\" Delgado",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/ora-amatoriale",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 87,
+   "name": "Lavoro sporco",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Andrea",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/lavoro-sporco",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 88,
+   "name": "Avventure da babysitter",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Andrés de León",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/avventure-da-babysitter",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 89,
+   "name": "Nuove prove",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Sacerdote Dre'Quan",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/nuove-prove",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 90,
+   "name": "Gioco di potenza",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Kordell Grant",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/power-play",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 91,
+   "name": "Gioco da bambini",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Andrés de León",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/gioco-da-ragazzi",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 92,
+   "name": "Protagonisti",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Sacerdote Dre'Quan",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/headliners",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 93,
+   "name": "Sorveglianza ravvicinata",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/sorveglianza-ravvicinata",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 94,
+   "name": "Metodo di consegna",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Andrea",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/metodo-di-consegna",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 95,
+   "name": "Attività di team building",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Kordell Grant",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/team-building",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 96,
+   "name": "Servizio di ristorazione completo",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/completamente-catering",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 97,
+   "name": "Rimozione di VCIA",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/vcia-takedown",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 98,
+   "name": "Risolvere i problemi in sospeso",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Raul Bautista",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/chiudere-le-questioni-in-sospeso",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": null,
+   "name": "È lì che si trovano i soldi…",
+   "chapter": 4,
+   "optional": true,
+   "giver": "Yasmani",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/e-li-che-si-trovano-i-soldi",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 99,
+   "name": "Tramonto",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/tramonto",
+   "img": "",
+   "note": "Ultima del capitolo, poi non si torna indietro"
+  },
+  {
+   "n": 100,
+   "name": "Partendo da zero",
+   "chapter": 4,
+   "optional": false,
+   "giver": "Jason Duval, Lucia Caminos",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/capitolo-4-finale",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 101,
+   "name": "Uccello in mano",
+   "chapter": 5,
+   "optional": false,
+   "giver": "Giorgio Gallo",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/uccello-in-mano",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 102,
+   "name": "Prendere libertà",
+   "chapter": 5,
+   "optional": false,
+   "giver": "Giorgio Gallo",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/prendersi-delle-liberta",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 103,
+   "name": "Sacchetto per cani",
+   "chapter": 5,
+   "optional": false,
+   "giver": "Vinny Capsik",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/doggie-bag",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 104,
+   "name": "VC Baby",
+   "chapter": 5,
+   "optional": false,
+   "giver": "Mattia Tauro",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/vc-baby",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 105,
+   "name": "Operazione Gloria Selvaggia",
+   "chapter": 5,
+   "optional": false,
+   "giver": "Vinny Capsik",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/operazione-selvaggia-gloria",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 106,
+   "name": "Onesto Abe",
+   "chapter": 5,
+   "optional": false,
+   "giver": "Abe Gonzalez",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/onesto-abe",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 107,
+   "name": "Questioni in sospeso",
+   "chapter": 5,
+   "optional": false,
+   "giver": "Abe Gonzalez",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/affari-in-sospeso",
+   "img": "",
+   "note": "Ultima del capitolo, poi non si torna indietro"
+  },
+  {
+   "n": 108,
+   "name": "Custodia protettiva",
+   "chapter": 5,
+   "optional": false,
+   "giver": "Giorgio Gallo",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/custodia-protettiva",
+   "img": "",
+   "note": ""
+  },
+  {
+   "n": 109,
+   "name": "La fine della strada",
+   "chapter": 5,
+   "optional": false,
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/missioni/capitolo-5-finale",
+   "img": "",
+   "note": ""
+  }
+ ],
+ "strangers": [
+  {
+   "name": "Nozioni di base sull'apeologia delle puzzole (Cerca \"Skunk Ape\")",
+   "giver": "Kirk",
+   "url": "https://www.gtabase.com/gta-6/strangers/search-for-the-skunk-ape",
+   "img": "",
+   "note": "Disponibile dal capitolo 1"
+  },
+  {
+   "name": "Cerca effigi di alberi",
+   "giver": "Kirk",
+   "url": "https://www.gtabase.com/gta-6/strangers/search-for-tree-effigies",
+   "img": "",
+   "note": "Disponibile dal capitolo 1"
+  },
+  {
+   "name": "Aiuta Kirk a trovare il signor Mangrove",
+   "giver": "Kirk",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/aiuta-kirk-a-trovare-il-signor-mangrove",
+   "img": "",
+   "note": "Disponibile dal capitolo 1"
+  },
+  {
+   "name": "Cerca i siti di immersione",
+   "giver": "Kenton",
+   "url": "https://www.gtabase.com/gta-6/strangers/search-the-dive-sites",
+   "img": "",
+   "note": "Disponibile dal capitolo 1"
+  },
+  {
+   "name": "Il risciacquo finale",
+   "giver": "Dottor Merle",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/lo-scarico-finale",
+   "img": "",
+   "note": "Disponibile dal capitolo 1"
+  },
+  {
+   "name": "Ritesta le difese di Freddie",
+   "giver": "Freddie",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/ritest-delle-difese-di-freddie",
+   "img": "",
+   "note": "Disponibile dal capitolo 1"
+  },
+  {
+   "name": "Scopri la fattoria McKittrick",
+   "giver": "Kyle",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/dai-unocchiata-alla-fattoria-di-mckittrick",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Raccogli i prodotti chimici per Kyle",
+   "giver": "Kyle",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/raccolgono-sostanze-chimiche-per-kyle",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Compagno?",
+   "giver": "Kyle",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/amico",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Veterano braccato",
+   "giver": "Bret Vogel",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/veterano-braccato",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "I mazzi da caccia di Bret",
+   "giver": "Bret Vogel",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/mazzi-da-caccia-di-brets",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Rubare Veicoli per Mosè",
+   "giver": "Mosé",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/ruba-veicoli-per-moses",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Raccogli il dono di Mosè",
+   "giver": "Mosé",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/colleziona-il-regalo-di-mose",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "I turisti scomparsi di Gellhorn",
+   "giver": "Alvan West",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/gellhorns-turisti-scomparsi",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Persone scomparse",
+   "giver": "Alvan West",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/persona-scomparsa",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Rapimento da parte di UFO",
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/rapimento-ufo",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Sconfiggi Satana",
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/sconfiggi-satana",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Caccia all'uomo (Hyy Island)",
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/caccia-alluomo-hyde-island",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Escursione a tema funghi (percorso a ostacoli)",
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/viaggio-con-i-funghi",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Sole Scarlatto (Lettura dell'aura)",
+   "giver": "Scarlet Sun",
+   "url": "https://www.gtabase.com/it/gta-6/strangers/scarlet-sun",
+   "img": "",
+   "note": "Disponibile dal capitolo 2"
+  },
+  {
+   "name": "Partecipa a una corsa su strada",
+   "giver": "Yago",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/unisciti-a-una-corsa-clandestina",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Da paraurti a paraurti",
+   "giver": "Yago",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/paraurti-contro-paraurti",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Fratello Fratello",
+   "giver": "Yago",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/fratello-a-fratello",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Topi del centro commerciale",
+   "giver": "Billy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/ratti-del-centro-commerciale",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "L'Impalatore",
+   "giver": "Billy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/limpalatore",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Eroi locali",
+   "giver": "Billy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/eroi-della-citta-natale",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Scalare la catena cellulare",
+   "giver": "Andy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/scalare-la-catena-cellulare",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Paga la quota Cellerica",
+   "giver": "Andy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/paga-la-tassa-di-cellerica",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Pesca!",
+   "giver": "Andy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/pesca",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Leggere l'etichetta",
+   "giver": "Andy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/leggi-letichetta",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Puff Puff Pass",
+   "giver": "Andy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/puff-puff-pass",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Offerte di lavoro presso gli sportelli automatici di Yasmani",
+   "giver": "Yasmani",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/lavori-bancomat-yasmanis",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Offerte di lavoro presso Yasmani's Payday Loans",
+   "giver": "Yasmani",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/lavori-di-prestiti-rapidi-yasmanis",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Rubare il Blammer d'oro",
+   "giver": "Yasmani",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/ruba-il-blammer-doro",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Seguire il furgone della sicurezza",
+   "giver": "Yasmani",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/pedinare-il-furgone-della-sicurezza",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "La lista dei desideri di Randy",
+   "giver": "Randy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/la-lista-dei-desideri-di-randy",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Dale Mamba",
+   "giver": "Randy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/dale-mamba",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Villa Thrax",
+   "giver": "Randy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/villa-thrax",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Giorno di consegna",
+   "giver": "Randy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/giorno-di-consegna",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Raccogli il Tempesta",
+   "giver": "Randy",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/raccogli-la-tempesta",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Capri Cops (solo su invito)",
+   "giver": "",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/solo-su-invito",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Togli la lettiera del gatto",
+   "giver": "Tyrone",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/togliere-la-lettiera-del-gatto",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Spingi su questo",
+   "giver": "Tyrone",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/una-variante-di-questo",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "I consigli di Dunk sulle rapine",
+   "giver": "Schiacciata",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/consigli-per-rapinare-dunk",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Tirate fuori lo scimpanzé",
+   "giver": "Noè",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/tira-fuori-lo-scimpanze",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Sorelle del Mare",
+   "giver": "Bocciolo di rosa",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/sorelle-del-mare",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Fiamme Gemelle",
+   "giver": "Tyler",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/fiamme-gemelle",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Dodo, Alzati!",
+   "giver": "Yvonne",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/dodo-rise",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "I bunker del presidente Russo",
+   "giver": "José Bermudez",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/bunker-del-presidente-russo",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Progetto Rumba (Lavaggio del cervello)",
+   "giver": "José Bermudez",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/progetto-rumba-lavaggio-del-cervello",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Controversie marittime",
+   "giver": "Kenton",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/dispute-marittime",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Clausola \"Niente zampe\"",
+   "giver": "Chase",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/clausola-senza-zampe",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Lo stuntman sconosciuto",
+   "giver": "Papa Audacity",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/lo-stuntman-sconosciuto",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Prova di pneumatici",
+   "giver": "Papa Audacity",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/prova-con-le-gomme",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Licenziati, vendi la tua casa",
+   "giver": "Papa Audacity",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/licenziati-vendi-la-tua-casa",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Stunt di AudaCity",
+   "giver": "Papa Audacity",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/acrobazie-audaci",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "Catturare una balena",
+   "giver": "Papa Audacity",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/catturare-una-balena",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "L'audacia",
+   "giver": "Papa Audacity",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/laudacia",
+   "img": "",
+   "note": "Disponibile dal capitolo 3"
+  },
+  {
+   "name": "L'ultimo miglio: il passaggio del testimone",
+   "giver": "Pilota Pete",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/lultimo-miglio-passando-la-torcia",
+   "img": "",
+   "note": "Disponibile dal capitolo 4"
+  },
+  {
+   "name": "L'ultimo miglio: il pilota del sedile posteriore",
+   "giver": "Pilota Pete",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/lultimo-miglio-pilota-del-sedile-posteriore",
+   "img": "",
+   "note": "Disponibile dal capitolo 4"
+  },
+  {
+   "name": "Consegne di Pete: Aeroporto di Southpoint",
+   "giver": "Pilota Pete",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/consegne-di-pete-aeroporto-di-southpoint",
+   "img": "",
+   "note": "Disponibile dal capitolo 4"
+  },
+  {
+   "name": "Consegne di Pete: Avery Allen & Co.",
+   "giver": "Pilota Pete",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/consegne-di-pete-avery-allen-co",
+   "img": "",
+   "note": "Disponibile dal capitolo 4"
+  },
+  {
+   "name": "Consegna pacchi",
+   "giver": "Pilota Pete",
+   "url": "https://www.gtabase.com/it/gta-6/sconosciuti/consegna-pacchi-pilota-pete",
+   "img": "",
+   "note": "Disponibile dal capitolo 4"
+  }
+ ],
+ "activities": [
+  {
+   "name": "Base Jumping / Paracadutismo",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/paracadutismo",
+   "img": "",
+   "note": "Conta per il 100%"
+  },
+  {
+   "name": "Pallacanestro",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/pallacanestro",
+   "img": "",
+   "note": ""
+  },
+  {
+   "name": "Boxe / Combattimento",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/combattimento-di-boxe",
+   "img": "",
+   "note": ""
+  },
+  {
+   "name": "Pesca",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/pesca",
+   "img": "",
+   "note": "Monte Kalaga, conta per il 100%"
+  },
+  {
+   "name": "Palestra / Allenamento",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/allenamento-in-palestra",
+   "img": "",
+   "note": "Conta per il 100%"
+  },
+  {
+   "name": "Caccia",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/caccia",
+   "img": "",
+   "note": "Monte Kalaga"
+  },
+  {
+   "name": "Kayak",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/kayak",
+   "img": "",
+   "note": "Monte Kalaga"
+  },
+  {
+   "name": "Mini Golf",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/minigolf",
+   "img": "",
+   "note": ""
+  },
+  {
+   "name": "Corse Fuoristrada",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/gare-fuoristrada",
+   "img": "",
+   "note": "Monte Kalaga, conta per il 100%"
+  },
+  {
+   "name": "Biliardo",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/piscina",
+   "img": "",
+   "note": ""
+  },
+  {
+   "name": "Immersioni Subacquee",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/immersioni-subacquee",
+   "img": "",
+   "note": ""
+  },
+  {
+   "name": "Corse Marine",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/gare-navali",
+   "img": "",
+   "note": "Conta per il 100%"
+  },
+  {
+   "name": "Poligono di Tiro",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/poligono-di-tiro",
+   "img": "",
+   "note": "Conta per il 100%"
+  },
+  {
+   "name": "Corse di strada",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/gare-clandestine",
+   "img": "",
+   "note": ""
+  },
+  {
+   "name": "Wrestling",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/wrestling",
+   "img": "",
+   "note": ""
+  },
+  {
+   "name": "La collezione di auto classiche di Wyman",
+   "url": "https://www.gtabase.com/it/missioni-secondarie/gta-6/wyman-s-classic-car-collection",
+   "img": "",
+   "note": "Incarichi di Wyman, Wyman's World Auto Salvage Co."
+  }
+ ]
+}

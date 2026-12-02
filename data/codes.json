@@ -1,0 +1,10 @@
+{
+  "note": "Le casseforti dei negozi e delle rapine casuali cambiano codice ogni volta: si scopre in gioco (biglietti, computer, dipendenti). Questi sono i codici fissi noti finora.",
+  "sources": ["https://beebom.com/gta-6-safe-codes/", "https://roonby.com/2026/11/19/gta-6-safe-codes-all-known-combinations-and-how-to-find-them/amp/"],
+  "list": [
+    { "name": "Brian's Lockup", "code": "7700", "type": "Cassaforte" },
+    { "name": "Moonstone Boutique, stanza", "code": "0420", "type": "Cassaforte" },
+    { "name": "Roulotte di Cottonmouth Lake", "code": "44017", "type": "Cassaforte" },
+    { "name": "Sfasciacarrozze Nova Auto", "code": "7777", "type": "Cassaforte" }
+  ]
+}

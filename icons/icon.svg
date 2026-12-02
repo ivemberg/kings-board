@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1046"/><stop offset=".6" stop-color="#7a1d5e"/><stop offset="1" stop-color="#ff5f7e"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ff9a52"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient>
+    <clipPath id="c"><rect x="0" y="0" width="512" height="360"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="0" fill="url(#bg)"/>
+  <g clip-path="url(#c)">
+    <circle cx="256" cy="330" r="150" fill="url(#sun)"/>
+    <g fill="#5a1857"><rect x="90" y="270" width="340" height="8"/><rect x="90" y="296" width="340" height="12"/><rect x="90" y="326" width="340" height="18"/></g>
+  </g>
+  <rect y="360" width="512" height="152" fill="#1b0b2c"/>
+  <path d="M156 196l40 54 60-86 60 86 40-54-18 128H174z" fill="#ffffff" stroke="#1b0b2c" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="156" cy="190" r="16" fill="#2de2d0"/><circle cx="256" cy="156" r="18" fill="#ff3d9a"/><circle cx="356" cy="190" r="16" fill="#2de2d0"/>
+  <text x="256" y="452" text-anchor="middle" font-family="Impact, Anton, sans-serif" font-size="78" fill="#ff7ab8" letter-spacing="4">KB</text>
+</svg>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120b1f">
+<meta name="description" content="Plancia personale per GTA VI: storia, trofei PS5, mappa, collezionabili e database.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="King's Board">
+<title>King's Board</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="crown" aria-hidden="true">♛</span>
+    <div>
+      <h1>King's Board</h1>
+      <p class="sub">GTA VI · PS5</p>
+    </div>
+  </div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Missione, personaggio, luogo, cassaforte…" autocomplete="off" enterkeyhint="search" aria-label="Cerca in King's Board">
+  </div>
+  <div id="searchResults" class="search-results" hidden></div>
+</div>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#home" data-tab="home"><span class="ti">◆</span><span>Home</span></a>
+  <a href="#storia" data-tab="storia"><span class="ti">▤</span><span>Storia</span></a>
+  <a href="#trofei" data-tab="trofei"><span class="ti">♚</span><span>Trofei</span></a>
+  <a href="#mappa" data-tab="mappa"><span class="ti">⌖</span><span>Mappa</span></a>
+  <a href="#db" data-tab="db"><span class="ti">▦</span><span>Database</span></a>
+  <a href="#trucchi" data-tab="trucchi"><span class="ti">✕</span><span>Trucchi</span></a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

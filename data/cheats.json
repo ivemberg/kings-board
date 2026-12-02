@@ -1,0 +1,1154 @@
+{
+ "note": "Si usano solo dopo aver finito la storia, sbloccando ciascuno col suo requisito. Inserimento: premi Su per il telefono, tieni L1 e premi R1, poi digita la sequenza col D-pad. Attivare un trucco disattiva trofei e salvataggio fino all'uscita dal gioco; i progressi successivi vanno persi. Alcuni trucchi si escludono a vicenda.",
+ "list": [
+  {
+   "name": "Truffa da 250.000 dollari",
+   "cat": "Giocatore",
+   "effect": "Ricevi subito 250.000 dollari.",
+   "ps5": [
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "UP",
+    "LEFT",
+    "DOWN",
+    "RIGHT"
+   ],
+   "unlock": "Completa la storia.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Traditore ubriaco",
+   "cat": "Giocatore",
+   "effect": "Ubriaca all'istante te e il partner.",
+   "ps5": [
+    "UP",
+    "LEFT",
+    "RIGHT",
+    "UP",
+    "UP",
+    "LEFT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "RIGHT"
+   ],
+   "unlock": "Spendi 2.500 dollari in alcolici.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per aumentare il livello di calore",
+   "cat": "Giocatore",
+   "effect": "Alza il livello di calore ovunque sulla mappa.",
+   "ps5": [
+    "LEFT",
+    "DOWN",
+    "RIGHT",
+    "DOWN",
+    "UP",
+    "DOWN",
+    "UP"
+   ],
+   "unlock": "Perdi un livello di ricercato a 3 stelle 25 volte.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per aumentare il livello di ricercato",
+   "cat": "Giocatore",
+   "effect": "Alza il livello di ricercato ovunque sulla mappa.",
+   "ps5": [
+    "LEFT",
+    "DOWN",
+    "RIGHT",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "UP"
+   ],
+   "unlock": "Perdi un livello di ricercato a 3 stelle 50 volte.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per concentrazione illimitata",
+   "cat": "Giocatore",
+   "effect": "Concentrazione infinita, non si consuma mai.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "UP",
+    "DOWN",
+    "UP",
+    "DOWN",
+    "UP",
+    "DOWN",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Completa la storia.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per evitare danni da caduta",
+   "cat": "Giocatore",
+   "effect": "Nessun danno dalle cadute.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "UP",
+    "UP",
+    "UP",
+    "UP",
+    "UP",
+    "UP",
+    "DOWN"
+   ],
+   "unlock": "Sopravvivi a una caduta libera da 40 piedi per 20 volte.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco del paracadute",
+   "cat": "Giocatore",
+   "effect": "Ti dà un paracadute.",
+   "ps5": [
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Completa 50 lanci con il paracadute o salti BASE da 300 piedi o più.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per l'armatura corporea",
+   "cat": "Giocatore",
+   "effect": "Ti dà un giubbotto antiproiettile.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "LEFT",
+    "UP",
+    "UP",
+    "UP",
+    "UP",
+    "UP",
+    "DOWN",
+    "DOWN"
+   ],
+   "unlock": "Completa 100 allenamenti.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per riparare il veicolo",
+   "cat": "Giocatore",
+   "effect": "Ripara del tutto il veicolo attuale.",
+   "ps5": [
+    "RIGHT",
+    "DOWN",
+    "DOWN",
+    "RIGHT",
+    "DOWN",
+    "RIGHT",
+    "RIGHT",
+    "DOWN"
+   ],
+   "unlock": "Ottieni il 1° posto in 10 gare al Gellhorn Raceway, al Thrillbilly Mud Club e al Boone Speedway.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per protossido di azoto illimitato",
+   "cat": "Giocatore",
+   "effect": "Protossido e carburante del veicolo infiniti.",
+   "ps5": [
+    "RIGHT",
+    "DOWN",
+    "DOWN",
+    "RIGHT",
+    "DOWN",
+    "RIGHT",
+    "RIGHT",
+    "LEFT"
+   ],
+   "unlock": "Completa 50 salti acrobatici.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco munizioni massime",
+   "cat": "Combattimento",
+   "effect": "Munizioni al massimo per tutte le armi.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "UP",
+    "DOWN",
+    "LEFT"
+   ],
+   "unlock": "Vinci 25 medaglie di bronzo o superiori nei poligoni di tiro.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per munizioni infinite",
+   "cat": "Combattimento",
+   "effect": "Munizioni infinite.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "DOWN",
+    "DOWN",
+    "DOWN"
+   ],
+   "unlock": "Vinci 25 medaglie d'argento o superiori nei poligoni di tiro.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco senza ricaricamento",
+   "cat": "Combattimento",
+   "effect": "Munizioni infinite senza bisogno di ricaricare.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "DOWN",
+    "DOWN",
+    "UP"
+   ],
+   "unlock": "Vinci 25 medaglie d'oro nei poligoni di tiro.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per tutte le armi esplosive",
+   "cat": "Combattimento",
+   "effect": "Tutte le armi esplosive con munizioni piene.",
+   "ps5": [
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "UP",
+    "LEFT"
+   ],
+   "unlock": "Lancia 100 granate.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per munizioni incendiarie",
+   "cat": "Combattimento",
+   "effect": "Proiettili incendiari che danno fuoco ai bersagli.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "DOWN"
+   ],
+   "unlock": "Brucia 100 nemici con danni da fuoco.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per bottiglie esplosive",
+   "cat": "Combattimento",
+   "effect": "Le bottiglie esplodono se colpite.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "DOWN",
+    "DOWN",
+    "UP",
+    "LEFT"
+   ],
+   "unlock": "Lancia 100 molotov.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per il fucile esplosivo",
+   "cat": "Combattimento",
+   "effect": "Fucile Mason & Keen Shortstraw con colpi esplosivi.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT"
+   ],
+   "unlock": "Colpisci 100 nemici con danni esplosivi.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi Hauners H-AT",
+   "cat": "Combattimento",
+   "effect": "Aggiunge l'arma Hauners H-AT all'equipaggiamento.",
+   "ps5": [
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "UP",
+    "UP"
+   ],
+   "unlock": "Fai esplodere 100 veicoli.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi per Attack Force",
+   "cat": "Combattimento",
+   "effect": "Colpi e pugni scagliano lontano i bersagli.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "DOWN",
+    "DOWN",
+    "UP",
+    "DOWN"
+   ],
+   "unlock": "Completa la storia.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per le palline esplosive",
+   "cat": "Combattimento",
+   "effect": "I palloni sportivi esplodono all'impatto.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Colpisci 20 nemici con danni esplosivi.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi per Vehicle Force",
+   "cat": "Combattimento",
+   "effect": "Investire i pedoni li fa volare in aria.",
+   "ps5": [
+    "DOWN",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "UP",
+    "DOWN"
+   ],
+   "unlock": "Uccidi 25 nemici con un veicolo (anche investire i civili conta).",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Genera il trucco per l'ambulanza interstatale",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un'ambulanza Interstate.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "RIGHT",
+    "RIGHT"
+   ],
+   "unlock": "Scopri l'ambulanza interstatale nel menu Progresso.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Genera Airboat 09 Trucco",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un Airboat 09.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "DOWN",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Completa 5 sfide di sopravvivenza.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Bravado Banshee",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Bravado Banshee.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "UP",
+    "LEFT"
+   ],
+   "unlock": "Completa tutte le sfide di combattimento.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Tuff BMX",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Tuff BMX.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Completa 5 sfide di fitness.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Maibatsu Boomazoom",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Maibatsu Boomazoom.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "LEFT"
+   ],
+   "unlock": "Completa 5 sfide di shopping.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Nagasaki Carbon RS",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Nagasaki Carbon RS.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "UP"
+   ],
+   "unlock": "Completa tutte le sfide di esplorazione.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco Spawn '65 Vapid Dominator",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Vapid Dominator del '65.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "LEFT",
+    "RIGHT"
+   ],
+   "unlock": "Completa tutte le sfide di fitness.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Progen Emerus",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Progen Emerus.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Completa tutte le sfide dei veicoli.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare un fenicottero gonfiabile",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un fenicottero gonfiabile.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "DOWN",
+    "UP",
+    "DOWN"
+   ],
+   "unlock": "Distruggi 50 fenicotteri di cocaina.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare il MTL Pumper",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un'autopompa MTL Pumper.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "RIGHT",
+    "UP"
+   ],
+   "unlock": "Scopri il MTL Pumper nel menu Progress.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Genera Vapid Stanier G2 Taxi Cheat",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un taxi Vapid Stanier G2.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "RIGHT",
+    "LEFT"
+   ],
+   "unlock": "Completa 5 sfide sportive.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco Spawn Hauners P-996 Lazer",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un jet Hauners P-996 Lazer.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "UP",
+    "UP",
+    "DOWN"
+   ],
+   "unlock": "Completa tutte le sfide.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare il bulldozer HVY",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un bulldozer HVY.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "RIGHT",
+    "DOWN"
+   ],
+   "unlock": "Scopri il bulldozer HVY nel menu Progresso.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Genera pavoncella germano reale Trucco",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un Lapwing Mallard.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "UP",
+    "UP",
+    "UP"
+   ],
+   "unlock": "Completa 5 sfide con i veicoli.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Brimstone Golfer",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un Brimstone Golfer.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "UP",
+    "DOWN"
+   ],
+   "unlock": "Completa tutte le sfide sportive.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare il carro armato Rhino di Hauners",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un carro armato Hauners Rhino.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "LEFT",
+    "UP"
+   ],
+   "unlock": "Completa tutte le sfide di sopravvivenza.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Maibatsu Sanchez",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una moto Maibatsu Sanchez.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "UP"
+   ],
+   "unlock": "Completa 5 sfide criminali.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Generare il passero marino di Nagasaki tramite trucco",
+   "cat": "Veicoli",
+   "effect": "Fa comparire un Nagasaki Sea Sparrow.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "UP",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Completa 5 sfide di esplorazione.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare lo Speeder 700 GT",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Speeder 700 GT.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "DOWN",
+    "UP",
+    "UP"
+   ],
+   "unlock": "Completa 5 sfide di combattimento.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Truffade Thrax",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Truffade Thrax.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "UP",
+    "UP"
+   ],
+   "unlock": "Completa tutte le sfide di shopping.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per generare Western Zombie Bobber",
+   "cat": "Veicoli",
+   "effect": "Fa comparire una Western Zombie Bobber.",
+   "ps5": [
+    "LEFT",
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "DOWN"
+   ],
+   "unlock": "Completa tutte le sfide criminali.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per far avanzare il tempo",
+   "cat": "Ambiente",
+   "effect": "Fa avanzare l'ora del giorno.",
+   "ps5": [
+    "DOWN",
+    "RIGHT",
+    "UP",
+    "DOWN",
+    "RIGHT",
+    "UP",
+    "UP"
+   ],
+   "unlock": "Trova 10 orologi da collezione.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per mettere in pausa l'orario",
+   "cat": "Ambiente",
+   "effect": "Blocca l'orario della giornata.",
+   "ps5": [
+    "DOWN",
+    "RIGHT",
+    "UP",
+    "DOWN",
+    "RIGHT",
+    "UP",
+    "LEFT"
+   ],
+   "unlock": "Trova 20 orologi da collezione.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco meteo per il ciclismo",
+   "cat": "Ambiente",
+   "effect": "Cambia il meteo a ciclo.",
+   "ps5": [
+    "DOWN",
+    "RIGHT",
+    "UP",
+    "DOWN",
+    "RIGHT",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Completa la storia.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco dell'ora d'oro",
+   "cat": "Filtri schermo",
+   "effect": "Tinta dorata e formato panoramico.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "UP"
+   ],
+   "unlock": "Trascorri 4 ore tenendoti per mano.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco dello zucchero a velo",
+   "cat": "Filtri schermo",
+   "effect": "Mondo bianco con riflessi brillanti.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "RIGHT"
+   ],
+   "unlock": "Scansiona tutti i detriti spaziali con WAiNK.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco del foro stenopeico",
+   "cat": "Filtri schermo",
+   "effect": "Filtro foro stenopeico sulla visuale.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "DOWN"
+   ],
+   "unlock": "Completa 25 operazioni di gang con il tuo partner.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per la giungla neon",
+   "cat": "Filtri schermo",
+   "effect": "Aggiunge luci al neon al mondo.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "UP",
+    "LEFT"
+   ],
+   "unlock": "Scopri tutti i 16 veicoli Girlypop.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi di ieri",
+   "cat": "Filtri schermo",
+   "effect": "Effetto vecchio televisore in bianco e nero.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "UP"
+   ],
+   "unlock": "Scopri il Ridgeway.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi per Cataclysm",
+   "cat": "Filtri schermo",
+   "effect": "Avvolge il mondo nel fumo.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "RIGHT"
+   ],
+   "unlock": "Scopri il Vamos di Martha nel menu Progressi.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi con videocassetta",
+   "cat": "Filtri schermo",
+   "effect": "Effetto vecchia registrazione su videocassetta.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "DOWN"
+   ],
+   "unlock": "Completa 50 attività con il tuo partner.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per Dark Mirror",
+   "cat": "Filtri schermo",
+   "effect": "Mondo nero e capovolto.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "RIGHT",
+    "LEFT"
+   ],
+   "unlock": "Guadagna $500.000 vendendo veicoli.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi per l'emicrania",
+   "cat": "Filtri schermo",
+   "effect": "Schermo sfocato e distorto.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "DOWN",
+    "UP"
+   ],
+   "unlock": "Sopravvivi per 6 minuti con un livello di ricercato di 6 stelle.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi per la casa delle bambole",
+   "cat": "Filtri schermo",
+   "effect": "Colori accesi e inquadratura stretta.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "DOWN",
+    "RIGHT"
+   ],
+   "unlock": "Trascorri 8 ore con il tuo partner.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco della gomma da masticare",
+   "cat": "Filtri schermo",
+   "effect": "Mondo viola e giallo con riflessi brillanti.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "DOWN",
+    "DOWN"
+   ],
+   "unlock": "Trova tutte le 24 carte collezionabili dei fenicotteri di Vice City.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per l'avanzamento veloce",
+   "cat": "Filtri schermo",
+   "effect": "Sfocatura di movimento e nuvole accelerate.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "DOWN",
+    "LEFT"
+   ],
+   "unlock": "Completa 50 meditazioni.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco dell'occhio di pesce",
+   "cat": "Filtri schermo",
+   "effect": "Effetto obiettivo fisheye.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "LEFT",
+    "UP"
+   ],
+   "unlock": "Cattura 100 pesci.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per la gloria sbiadita",
+   "cat": "Filtri schermo",
+   "effect": "Effetto vecchio televisore a colori.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "LEFT",
+    "RIGHT"
+   ],
+   "unlock": "Rapina 50 negozi con il tuo partner.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucco per la pixel art",
+   "cat": "Filtri schermo",
+   "effect": "Schermo in stile pixel art.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "LEFT",
+    "DOWN"
+   ],
+   "unlock": "Guadagna $250.000 vendendo oggetti da collezione.",
+   "phone": "",
+   "trophyBlock": true
+  },
+  {
+   "name": "Trucchi per Hellscape",
+   "cat": "Filtri schermo",
+   "effect": "Mondo rosso-arancio con foschia di calore.",
+   "ps5": [
+    "DOWN",
+    "DOWN",
+    "UP",
+    "RIGHT",
+    "RIGHT",
+    "UP",
+    "LEFT",
+    "LEFT",
+    "LEFT",
+    "LEFT"
+   ],
+   "unlock": "Rubare 100 veicoli della polizia.",
+   "phone": "",
+   "trophyBlock": true
+  }
+ ]
+}
