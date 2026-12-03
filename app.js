@@ -1276,16 +1276,19 @@ if (window.visualViewport) {
   const fit = () => {
     raf = 0;
     const s = $('#claudioSheet').style;
-    // Follow the visual viewport's offset only while the keyboard is up: iOS reports stale
-    // offsets for a frame when the page behind gets pinned, which made the sheet jump on open.
-    const kbd = visualViewport.height < window.innerHeight - 80;
+    // Follow the visual viewport's offset only while typing: iOS pans it to keep the field above the
+    // keyboard, but reports a stale offset for a frame when the page behind gets pinned on open.
+    // (window.innerHeight can't tell the keyboard is up: on iOS it shrinks along with it.)
+    const typing = document.activeElement === $('#claudioText');
     s.height = `${Math.round(visualViewport.height)}px`;
-    s.top = kbd ? `${Math.round(visualViewport.offsetTop)}px` : '0px';
+    s.top = typing ? `${Math.round(visualViewport.offsetTop)}px` : '0px';
     if (chat.open && chat.tab === 'chat' && chat.pinned) setTimeout(() => { const b = $('#claudioBody'); b.scrollTop = b.scrollHeight; }, 260);
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(fit); };
   visualViewport.addEventListener('resize', queue);
   visualViewport.addEventListener('scroll', queue);
+  // Focus changes can land after the viewport events, so check again once the keyboard settles.
+  ['focus', 'blur'].forEach((ev) => $('#claudioText').addEventListener(ev, () => { queue(); setTimeout(queue, 350); }));
   fit();
 }
 // Poll fast while the chat is open or a reply is on its way, slowly otherwise for the badge.
