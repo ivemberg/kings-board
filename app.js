@@ -838,7 +838,7 @@ function cloudCard() {
 const CHAT_LABEL = 'claudio';
 const SEEN_KEY = 'kingsboard.claudioSeen';
 let KB = { tips: [] };
-const chat = { issue: null, comments: [], etag: null, page: 1, err: '', open: false, tab: 'chat', filter: null, sending: false, img: null, blobs: {}, stick: true };
+const chat = { issue: null, comments: [], etag: null, page: 1, err: '', open: false, tab: 'chat', filter: null, sending: false, img: null, vid: null, blobs: {}, stick: true };
 const ABOUT = { mission: 'Missione', trophy: 'Trofeo', character: 'Personaggio', place: 'Luogo' };
 const isBot = (c) => c.user?.type === 'Bot';
 
@@ -1006,17 +1006,23 @@ function hydrateImages(root) {
 }
 
 /* chat UI */
-const CLAUDIO_HELLO = 'Ehi, sono **Claudio**. Mandami link a TikTok, reel, video YouTube o articoli, oppure uno screenshot: li trasformo in dritte e le attacco alla missione, al trofeo o al luogo giusto. Puoi anche chiedermi qualsiasi cosa sul gioco.\n\nI video non li posso guardare: se il link non basta, aggiungi una riga o uno screenshot.';
+const CLAUDIO_HELLO = 'Ehi, sono **Claudio**. Mandami link a TikTok, reel, video YouTube o articoli, oppure uno screenshot: li trasformo in dritte e le attacco alla missione, al trofeo o al luogo giusto. Puoi anche chiedermi qualsiasi cosa sul gioco.\n\nI video me li guardo: ascolto cosa dicono e ne vedo i fotogrammi. Se Instagram o YouTube non me li fanno scaricare, registra lo schermo e allegami la registrazione con la graffetta.\n\nLe dritte che salvo le trovi nella scheda **Dritte** qui sopra, e sulla missione o sul trofeo a cui servono.';
 const CLAUDIO_IDEAS = ['Cosa mi manca per finire il capitolo 3?', 'Quali trofei mancabili ho davanti?', 'Dove trovo i soldi facili adesso?'];
 function bubble(c) {
   const bot = isBot(c);
+  const raw = c.body || '';
+  // Hidden markers: <!-- tips: ids --> from the workflow, <!-- video: shas ext=… --> from chatSend.
+  const tips = ((raw.match(/<!--\s*tips:\s*([\w,.-]+)\s*-->/) || [])[1] || '').split(',').filter(Boolean);
+  const vid = /<!--\s*video:/.test(raw);
   const when = c.created_at ? `<time>${new Date(c.created_at).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time>` : '';
-  return `<div class="msg ${bot ? 'bot' : 'me'}">${bot ? '<img src="icons/claudio.svg" alt="" class="msg-av">' : ''}<div class="bub">${md(c.body || '')}${when}</div></div>`;
+  return `<div class="msg ${bot ? 'bot' : 'me'}">${bot ? '<img src="icons/claudio.svg" alt="" class="msg-av">' : ''}<div class="bub">${vid ? '<div class="vid-chip">🎬 Registrazione allegata</div>' : ''}${md(raw.replace(/<!--[\s\S]*?-->/g, '').trim())}${tips.length ? `<button class="btn primary tip-open" data-tips="${esc(tips.join(','))}">💡 Apri ${tips.length > 1 ? `le ${tips.length} dritte` : 'la dritta'}</button>` : ''}${when}</div></div>`;
 }
 function renderChat() {
   const body = $('#claudioBody');
   if (!body) return;
   document.querySelectorAll('[data-ctab]').forEach((b) => b.classList.toggle('on', b.dataset.ctab === chat.tab));
+  const nTips = arr(KB.tips).length;
+  $('[data-ctab="tips"]').textContent = nTips ? `Dritte · ${nTips}` : 'Dritte';
   $('#claudioForm').hidden = chat.tab !== 'chat' || !getToken();
   const pend = chatPending();
   const status = $('#claudioStatus');
@@ -1090,15 +1096,44 @@ function shrinkImage(file) {
     im.src = url;
   });
 }
+const VID_MAX_MB = 200;
+const VID_CHUNK = 15 * 1024 * 1024; // GitHub refuses blobs much over 20 MB, so videos go up in pieces
 function renderAttach() {
   const box = $('#claudioAttach');
-  box.hidden = !chat.img;
-  box.innerHTML = chat.img ? `<img src="${chat.img.data}" alt="Screenshot da inviare"><button type="button" data-cact="unattach" aria-label="Togli screenshot">✕</button>` : '';
+  box.hidden = !chat.img && !chat.vid;
+  const v = chat.vid;
+  box.innerHTML = chat.img ? `<img src="${chat.img.data}" alt="Screenshot da inviare"><button type="button" data-cact="unattach" aria-label="Togli allegato">✕</button>`
+    : v ? `<video src="${v.url}#t=0.5" muted playsinline preload="metadata"></video><span class="att-size">${v.progress != null ? `${v.progress}%` : `${Math.max(1, Math.round(v.file.size / 1048576))} MB`}</span>${v.progress != null ? '' : '<button type="button" data-cact="unattach" aria-label="Togli allegato">✕</button>'}`
+    : '';
+}
+function readB64(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(String(fr.result).split(',')[1]);
+    fr.onerror = () => reject(fr.error);
+    fr.readAsDataURL(blob);
+  });
+}
+// The pieces stay as loose git blobs (never committed): the workflow joins them back together.
+async function uploadVideo(v) {
+  const shas = [];
+  for (let at = 0; at < v.file.size; at += VID_CHUNK) {
+    v.progress = Math.round((at / v.file.size) * 100);
+    renderAttach();
+    const content = await readB64(v.file.slice(at, at + VID_CHUNK));
+    const r = await ghApi('git/blobs', { method: 'POST', body: JSON.stringify({ content, encoding: 'base64' }) });
+    shas.push((await r.json()).sha);
+  }
+  return `<!-- video: ${shas.join(',')} ext=${v.ext} -->`;
+}
+function dropVideo() {
+  if (chat.vid) URL.revokeObjectURL(chat.vid.url);
+  chat.vid = null;
 }
 async function chatSend() {
   const ta = $('#claudioText');
   const text = ta.value.trim();
-  if ((!text && !chat.img) || chat.sending) return;
+  if ((!text && !chat.img && !chat.vid) || chat.sending) return;
   chat.sending = true;
   $('#claudioForm').classList.add('sending');
   try {
@@ -1109,6 +1144,7 @@ async function chatSend() {
       chat.blobs[path] = Promise.resolve(chat.img.data);
       body += `${body ? '\n\n' : ''}![screenshot](${path})`;
     }
+    if (chat.vid) body += `${body ? '\n\n' : ''}${await uploadVideo(chat.vid)}`;
     const n = await chatIssue();
     const c = await (await ghApi(`issues/${n}/comments`, { method: 'POST', body: JSON.stringify({ body }) })).json();
     chat.comments.push(c);
@@ -1117,10 +1153,12 @@ async function chatSend() {
     ta.value = '';
     ta.style.height = '';
     chat.img = null;
+    dropVideo();
     renderAttach();
     chat.stick = true;
   } catch (e) {
     chat.err = String(e.status || 'rete');
+    if (chat.vid) { chat.vid.progress = null; renderAttach(); }
   } finally {
     chat.sending = false;
     $('#claudioForm').classList.remove('sending');
@@ -1140,7 +1178,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'close') closeClaudio();
   else if (a === 'toMemory') { closeClaudio(); setTimeout(() => { location.hash = 'home'; setTimeout(() => $('#cloudState')?.scrollIntoView({ block: 'center' }), 120); }, 150); }
   else if (a === 'allTips') { chat.filter = null; renderChat(); }
-  else if (a === 'unattach') { chat.img = null; renderAttach(); }
+  else if (a === 'unattach') { chat.img = null; dropVideo(); renderAttach(); }
   else if (a === 'embed') {
     const box = el.closest('.tip').querySelector('[data-embed]');
     el.remove();
@@ -1156,7 +1194,15 @@ $('#claudioFile').addEventListener('change', async (e) => {
   const f = e.target.files[0];
   e.target.value = '';
   if (!f) return;
-  try { chat.img = await shrinkImage(f); renderAttach(); } catch (err) { toast('Immagine non leggibile'); }
+  if (f.type.startsWith('video/') || /\.(mov|mp4|m4v|webm)$/i.test(f.name)) {
+    if (f.size > VID_MAX_MB * 1048576) { toast(`Video troppo grande (max ${VID_MAX_MB} MB): taglialo sul pezzo che conta`); return; }
+    chat.img = null;
+    dropVideo();
+    chat.vid = { file: f, url: URL.createObjectURL(f), ext: ((f.name.match(/\.(\w+)$/) || [])[1] || f.type.split('/')[1] || 'mp4').toLowerCase().replace('quicktime', 'mov') };
+    renderAttach();
+    return;
+  }
+  try { dropVideo(); chat.img = await shrinkImage(f); renderAttach(); } catch (err) { toast('Immagine non leggibile'); }
 });
 // Keep the sheet above the on-screen keyboard.
 if (window.visualViewport) {
