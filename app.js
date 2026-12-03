@@ -27,7 +27,7 @@ const STORE_KEY = 'kingsboard.v1';
 
 const D = {};
 let S = loadState();
-const ui = { storia: 'main', trofei: 'todo', db: 'characters', dbq: '', openCh: null, cheat: 'all' };
+const ui = { tipIds: null, storia: 'main', trofei: 'todo', db: 'characters', dbq: '', openCh: null, cheat: 'all' };
 
 /* ---------- utils ---------- */
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -374,10 +374,13 @@ function missionRow(m, prefix) {
 }
 
 function viewStoria() {
-  const tabs = [['main', 'Principali'], ['opt', 'Opzionali'], ['strangers', 'Strangers'], ['act', 'Attività']];
+  const nTips = arr(KB.tips).length;
+  const tabs = [['main', 'Principali'], ['opt', 'Opzionali'], ['strangers', 'Strangers'], ['act', 'Attività'], ['tips', `💡 Dritte${nTips ? ` · ${nTips}` : ''}`]];
   const chips = `<div class="chips">${tabs.map(([k, l]) => `<button class="chip ${ui.storia === k ? 'on' : ''}" data-storia="${k}">${l}</button>`).join('')}</div>`;
   let body = '';
-  if (ui.storia === 'main' || ui.storia === 'opt') {
+  if (ui.storia === 'tips') {
+    body = tipsSection();
+  } else if (ui.storia === 'main' || ui.storia === 'opt') {
     const pool = ui.storia === 'main' ? mainMissions() : optMissions();
     const cur = currentChapter();
     body = chapters().map((c) => {
@@ -877,10 +880,10 @@ function embedUrl(u) {
   if ((m = String(u).match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/))) return `https://www.instagram.com/reel/${m[1]}/embed`;
   return null;
 }
-function tipCard(t) {
+function tipCard(t, hl = false) {
   const emb = t.url && embedUrl(t.url);
   return `
-  <article class="card tip ${chat.filter?.includes(t.id) ? 'hl' : ''}" id="tip-${esc(t.id)}">
+  <article class="card tip ${hl ? 'hl' : ''}" id="tip-${esc(t.id)}">
     <div class="tip-head">
       <img src="icons/claudio.svg" alt="" class="tip-av">
       <div class="rmain"><div class="tip-title">${esc(t.title)}</div>
@@ -896,11 +899,30 @@ function tipCard(t) {
     ${emb ? `<div class="embed" data-embed="${esc(emb)}"></div>` : ''}
   </article>`;
 }
+// Storia › Dritte: every tip, readable without opening the chat.
+function tipsSection() {
+  const tips = arr(KB.tips).slice().reverse();
+  const shown = ui.tipIds ? tips.filter((t) => ui.tipIds.includes(t.id)) : tips;
+  if (!tips.length) {
+    return `<div class="card empty">${getToken() ? 'Ancora nessuna dritta. Manda a Claudio un TikTok, un reel o uno screenshot e la trovi qui.' : 'Collega la Memoria in Home per vedere le dritte di Claudio.'}
+      ${getToken() ? '<div class="btn-row" style="justify-content:center;margin-top:12px"><button class="btn primary" data-cact="open">Scrivi a Claudio</button></div>' : ''}</div>`;
+  }
+  return `
+    <p class="section-sub">Salvate da Claudio dai video e dagli screenshot che gli mandi. Le trovi anche sulla missione o sul trofeo collegato.</p>
+    ${ui.tipIds ? `<div class="btn-row" style="margin-bottom:10px"><button class="btn ghost" data-cact="allTipsPage">← Tutte le dritte (${tips.length})</button></div>` : ''}
+    ${shown.map((t) => tipCard(t, !!ui.tipIds)).join('')}`;
+}
+function goTips(ids = null) {
+  ui.storia = 'tips';
+  ui.tipIds = ids;
+  if (location.hash !== '#storia') location.hash = 'storia'; else rerender();
+  setTimeout(() => (ids ? $(`#tip-${CSS.escape(ids[0])}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }) : window.scrollTo(0, 0)), 80);
+}
 function claudioHomeCard() {
   const tips = arr(KB.tips);
   const last = tips.slice(-2).reverse();
   return `
-  <button class="card claudio-card" data-cact="open">
+  <button class="card claudio-card" data-cact="${tips.length ? 'tipsPage' : 'open'}">
     <img src="icons/claudio.svg" alt="" class="tip-av lg">
     <div class="rmain">
       <div class="eyebrow-s">Claudio</div>
@@ -923,11 +945,14 @@ async function chatIssue() {
 async function chatLoad() {
   if (!getToken() || chat.loading) return;
   chat.loading = true;
+  const errBefore = chat.err;
+  let changed = false;
   try {
     const n = await chatIssue();
     const r = await ghApi(`issues/${n}/comments?per_page=100&page=${chat.page}`, { headers: chat.etag ? { 'If-None-Match': chat.etag } : {} });
     chat.err = '';
     if (r.status !== 304) {
+      changed = true;
       const last = Number(((r.headers.get('Link') || '').match(/[?&]page=(\d+)>;\s*rel="last"/) || [])[1]);
       if (last > chat.page) { chat.page = last; chat.etag = null; chat.loading = false; return chatLoad(); }
       const before = chat.comments.filter(isBot).length;
@@ -942,7 +967,8 @@ async function chatLoad() {
     chat.loading = false;
   }
   claudioBadge();
-  if (chat.open && chat.tab === 'chat') renderChat();
+  // Rebuilding the thread costs a full re-layout: only when something actually changed.
+  if (chat.open && chat.tab === 'chat' && (changed || chat.err !== errBefore)) renderChat();
 }
 function seenAt() { try { return Number(localStorage.getItem(SEEN_KEY)) || 0; } catch (e) { return 0; } }
 function chatSeen() {
@@ -1033,7 +1059,7 @@ function renderChat() {
     const shown = chat.filter ? tips.filter((t) => chat.filter.includes(t.id)) : tips;
     body.innerHTML = `
       ${chat.filter ? `<div class="btn-row" style="margin-bottom:10px"><button class="btn ghost" data-cact="allTips">← Tutte le dritte (${tips.length})</button></div>` : ''}
-      ${shown.map(tipCard).join('') || '<div class="empty">Ancora nessuna dritta. Mandami un link o uno screenshot nella chat.</div>'}`;
+      ${shown.map((t) => tipCard(t, !!chat.filter)).join('') || '<div class="empty">Ancora nessuna dritta. Mandami un link o uno screenshot nella chat.</div>'}`;
     hydrateImages(body);
     return;
   }
@@ -1060,18 +1086,24 @@ function openClaudio(tab = 'chat', filter = null) {
     chat.open = true;
     history.pushState({ claudio: 1 }, '');
   }
-  $('#claudioSheet').hidden = false;
-  document.body.classList.add('sheet-open');
+  const sheet = $('#claudioSheet');
   renderChat();
   claudioBadge();
-  chatLoad();
-  kbSync();
-  if (filter) setTimeout(() => $(`#tip-${CSS.escape(filter[0])}`)?.scrollIntoView({ block: 'start' }), 60);
+  if (filter) $(`#tip-${CSS.escape(filter[0])}`)?.scrollIntoView({ block: 'start' });
+  sheet.inert = false;
+  sheet.removeAttribute('aria-hidden');
+  document.body.classList.add('sheet-open');
+  requestAnimationFrame(() => sheet.classList.add('open'));
+  // Network refreshes re-render the chat: let the slide-in finish first.
+  setTimeout(() => { if (chat.open) { chatLoad(); kbSync(); } }, 380);
 }
 function closeClaudio(fromHistory = false) {
   if (!chat.open) return;
   chat.open = false;
-  $('#claudioSheet').hidden = true;
+  const sheet = $('#claudioSheet');
+  sheet.classList.remove('open');
+  sheet.inert = true;
+  sheet.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('sheet-open');
   document.activeElement?.blur();
   claudioBadge();
@@ -1170,7 +1202,12 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-cact],[data-tips],[data-ctab],[data-idea],#claudioFab');
   if (!el) return;
   if (el.id === 'claudioFab') { openClaudio(); return; }
-  if (el.dataset.tips) { e.preventDefault(); e.stopPropagation(); openClaudio('tips', el.dataset.tips.split(',')); return; }
+  if (el.dataset.tips) {
+    e.preventDefault(); e.stopPropagation();
+    const ids = el.dataset.tips.split(',');
+    if (el.closest('#claudioSheet')) openClaudio('tips', ids); else goTips(ids);
+    return;
+  }
   if (el.dataset.ctab) { chat.tab = el.dataset.ctab; chat.filter = null; chat.stick = true; $('#claudioBody').scrollTop = 0; renderChat(); return; }
   if (el.dataset.idea) { const ta = $('#claudioText'); ta.value = el.dataset.idea; ta.focus(); return; }
   const a = el.dataset.cact;
@@ -1178,6 +1215,8 @@ document.addEventListener('click', (e) => {
   else if (a === 'close') closeClaudio();
   else if (a === 'toMemory') { closeClaudio(); setTimeout(() => { location.hash = 'home'; setTimeout(() => $('#cloudState')?.scrollIntoView({ block: 'center' }), 120); }, 150); }
   else if (a === 'allTips') { chat.filter = null; renderChat(); }
+  else if (a === 'tipsPage') goTips();
+  else if (a === 'allTipsPage') { ui.tipIds = null; rerender(); }
   else if (a === 'unattach') { chat.img = null; dropVideo(); renderAttach(); }
   else if (a === 'embed') {
     const box = el.closest('.tip').querySelector('[data-embed]');
@@ -1206,9 +1245,19 @@ $('#claudioFile').addEventListener('change', async (e) => {
 });
 // Keep the sheet above the on-screen keyboard.
 if (window.visualViewport) {
-  const fit = () => { const s = $('#claudioSheet').style; s.height = `${visualViewport.height}px`; s.transform = `translateY(${visualViewport.offsetTop}px)`; };
-  visualViewport.addEventListener('resize', fit);
-  visualViewport.addEventListener('scroll', fit);
+  // top and height ease together (same curve in CSS), so the composer stays put while the
+  // header slides back into view once the keyboard has opened.
+  let raf = 0;
+  const fit = () => {
+    raf = 0;
+    const s = $('#claudioSheet').style;
+    s.height = `${Math.round(visualViewport.height)}px`;
+    s.top = `${Math.round(visualViewport.offsetTop)}px`;
+    if (chat.open && chat.tab === 'chat' && chat.pinned) setTimeout(() => { const b = $('#claudioBody'); b.scrollTop = b.scrollHeight; }, 260);
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(fit); };
+  visualViewport.addEventListener('resize', queue);
+  visualViewport.addEventListener('scroll', queue);
   fit();
 }
 // Poll fast while the chat is open or a reply is on its way, slowly otherwise for the badge.
@@ -1228,6 +1277,13 @@ function render(t = (location.hash.slice(1) || 'home').split('/')[0]) {
   const view = $('#view');
   const y = window.scrollY;
   view.innerHTML = (VIEWS[t] || viewHome)();
+  hydrateImages(view);
+  // Keep the selected chip visible in rows that scroll sideways (e.g. Storia › Dritte).
+  view.querySelectorAll('.chips').forEach((row) => {
+    const on = row.querySelector('.chip.on');
+    const x = on ? on.offsetLeft - row.offsetLeft : 0;
+    if (on && x + on.offsetWidth > row.clientWidth) row.scrollLeft = x - 16;
+  });
   return y;
 }
 function rerender() {
@@ -1248,7 +1304,7 @@ document.addEventListener('click', (e) => {
   }
   const el = e.target.closest('[data-storia],[data-trofei],[data-db],[data-cl],[data-act],[data-cheat]');
   if (!el) return;
-  if (el.dataset.storia) { ui.storia = el.dataset.storia; ui.openCh = null; rerender(); }
+  if (el.dataset.storia) { ui.storia = el.dataset.storia; ui.openCh = null; ui.tipIds = null; rerender(); }
   else if (el.dataset.trofei) { ui.trofei = el.dataset.trofei; if (location.hash !== '#trofei') return; rerender(); }
   else if (el.dataset.cheat) { ui.cheat = el.dataset.cheat; rerender(); }
   else if (el.dataset.db) { ui.db = el.dataset.db; ui.dbq = ''; rerender(); }
@@ -1340,7 +1396,7 @@ function searchIndex() {
   checklistList().forEach((c) => add({ kind: '100%', name: c.cat, extra: c.note, kw: 'collezionabili checklist completamento', go: () => ['mappa', null] }));
   DB_SECTIONS.filter((s) => !s.linkOnly).forEach((s) => arr(D[s.key]).forEach((x) => add({ kind: s.one || s.label, name: x.name, extra: x.note || x.cat, kw: s.label, url: x.url, go: () => { ui.db = s.key; ui.dbq = x.name; return ['db', null]; } })));
   DB_SECTIONS.filter((s) => s.linkOnly).forEach((s) => add({ kind: 'Database', name: `${s.label} (GTABase)`, extra: s.linkOnly, kw: s.key, url: s.url }));
-  arr(KB.tips).forEach((t) => add({ kind: 'Dritta', name: t.title, code: t.code, extra: `${arr(t.about).map((a) => a.name).join(' · ')} ${t.text} ${t.why || ''}`, kw: `dritta dritte claudio consiglio ${t.source || ''} ${t.code ? 'codice cassaforte combinazione' : ''}`, open: () => openClaudio('tips', [t.id]) }));
+  arr(KB.tips).forEach((t) => add({ kind: 'Dritta', name: t.title, code: t.code, extra: `${arr(t.about).map((a) => a.name).join(' · ')} ${t.text} ${t.why || ''}`, kw: `dritta dritte claudio consiglio ${t.source || ''} ${t.code ? 'codice cassaforte combinazione' : ''}`, go: () => { ui.storia = 'tips'; ui.tipIds = null; return ['storia', `tip-${t.id}`]; } }));
   return out;
 }
 let IDX = [];
