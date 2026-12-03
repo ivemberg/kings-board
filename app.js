@@ -644,7 +644,7 @@ function codesBlock() {
   </div>`;
 }
 
-const APP_VERSION = 'v15';
+const APP_VERSION = 'v16';
 function foot() {
   return `<p class="foot">Dati e immagini: <a href="${LINKS.hub}" target="_blank" rel="noopener">GTABase.com</a> · App personale non ufficiale, non affiliata a Rockstar Games. · ${APP_VERSION}</p>`;
 }
@@ -752,6 +752,20 @@ async function cloudSync() {
     if (cloud.again) { cloud.again = false; cloudSync(); }
   }
 }
+// GitHub's hourly schedule is best effort (it once skipped a day and a half), so the app asks for a
+// trophy sync itself when it comes on screen, at most every half hour. Needs only Contents: write.
+const PSN_KICK_KEY = 'kingsboard.psnKick';
+async function psnKick() {
+  if (!getToken()) return;
+  let last = 0;
+  try { last = Number(localStorage.getItem(PSN_KICK_KEY)) || 0; } catch (e) { /* storage unavailable */ }
+  if (Date.now() - last < 30 * 60 * 1000) return;
+  try {
+    await ghApi('dispatches', { method: 'POST', body: JSON.stringify({ event_type: 'psn-sync' }) });
+    try { localStorage.setItem(PSN_KICK_KEY, String(Date.now())); } catch (e) { /* storage unavailable */ }
+    setTimeout(psnSync, 75 * 1000); // the sync takes ~20 s plus queueing
+  } catch (e) { /* the hourly schedule still runs */ }
+}
 async function psnSync() {
   if (!getToken()) return;
   try {
@@ -766,6 +780,7 @@ function cloudPull() {
   cloud.etag = null;
   cloud.psnEtag = null;
   psnSync().then(() => cloudSync());
+  psnKick();
   kbSync();
   chatLoad();
 }
@@ -773,7 +788,7 @@ function cloudPull() {
 const LIVE_MS = 6000;
 setInterval(() => { if (document.visibilityState === 'visible' && getToken()) cloudSync(); }, LIVE_MS);
 setInterval(() => { if (document.visibilityState === 'visible') psnSync(); }, 5 * 60 * 1000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && getToken()) { cloudSync(); psnSync(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && getToken()) { cloudSync(); psnSync(); psnKick(); } });
 window.addEventListener('online', () => { if (getToken()) cloudSync(); });
 let pendingRender = false;
 function rerenderSoon() {
