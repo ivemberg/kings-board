@@ -983,9 +983,16 @@ function claudioBadge() {
   b.textContent = n > 9 ? '9+' : String(n);
   $('#claudioFab')?.classList.toggle('busy', !!chatPending());
 }
+// Messages still waiting for Claudio. His replies end with <!-- re: id,id -->; older replies had
+// no marker, so everything before the last unmarked one counts as answered.
+function chatPendingList() {
+  const bots = chat.comments.filter(isBot);
+  const answered = new Set(bots.flatMap((c) => ((c.body || '').match(/<!--\s*re:\s*([\d,]+)\s*-->/) || [])[1]?.split(',') || []));
+  const legacy = bots.filter((c) => !/<!--\s*re:/.test(c.body || '')).map((c) => c.created_at).sort().at(-1) || '';
+  return chat.comments.filter((c) => !isBot(c) && c.created_at > legacy && !answered.has(String(c.id)));
+}
 function chatPending() {
-  const last = chat.comments.at(-1);
-  return last && !isBot(last) ? last : null;
+  return chatPendingList()[0] || null;
 }
 function chatErrText(code) {
   return {
@@ -1053,7 +1060,10 @@ function renderChat() {
   const pend = chatPending();
   const status = $('#claudioStatus');
   const mins = pend ? (Date.now() - new Date(pend.created_at).getTime()) / 60000 : 0;
-  status.textContent = pend ? (pend.reactions?.eyes ? 'sta scrivendo…' : 'si sta svegliando…') : 'risponde in 1-3 min';
+  const waiting = chatPendingList();
+  status.textContent = !pend ? 'risponde in 1-3 min'
+    : waiting.some((c) => c.reactions?.eyes) ? `sta scrivendo…${waiting.length > 1 ? ` (${waiting.length} messaggi)` : ''}`
+    : 'si sta svegliando…';
   if (chat.tab === 'tips') {
     const tips = arr(KB.tips).slice().reverse();
     const shown = chat.filter ? tips.filter((t) => chat.filter.includes(t.id)) : tips;
@@ -1092,7 +1102,7 @@ function openClaudio(tab = 'chat', filter = null) {
   if (filter) $(`#tip-${CSS.escape(filter[0])}`)?.scrollIntoView({ block: 'start' });
   sheet.inert = false;
   sheet.removeAttribute('aria-hidden');
-  document.body.classList.add('sheet-open');
+  lockPage(true);
   requestAnimationFrame(() => sheet.classList.add('open'));
   // Network refreshes re-render the chat: let the slide-in finish first.
   setTimeout(() => { if (chat.open) { chatLoad(); kbSync(); } }, 380);
@@ -1104,12 +1114,27 @@ function closeClaudio(fromHistory = false) {
   sheet.classList.remove('open');
   sheet.inert = true;
   sheet.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('sheet-open');
+  lockPage(false);
   document.activeElement?.blur();
   claudioBadge();
   if (!fromHistory && history.state?.claudio) history.back();
 }
 window.addEventListener('popstate', () => closeClaudio(true));
+// iOS ignores overflow:hidden and scrolls the page behind the chat when the keyboard opens,
+// dragging the sheet around. Pinning the body leaves it nothing to scroll.
+let lockedY = 0;
+function lockPage(on) {
+  const b = document.body.style;
+  if (on) {
+    lockedY = window.scrollY;
+    Object.assign(b, { position: 'fixed', top: `-${lockedY}px`, left: '0', right: '0' });
+    document.body.classList.add('sheet-open');
+  } else {
+    Object.assign(b, { position: '', top: '', left: '', right: '' });
+    document.body.classList.remove('sheet-open');
+    window.scrollTo(0, lockedY);
+  }
+}
 function shrinkImage(file) {
   return new Promise((resolve, reject) => {
     const im = new Image();
@@ -1251,8 +1276,11 @@ if (window.visualViewport) {
   const fit = () => {
     raf = 0;
     const s = $('#claudioSheet').style;
+    // Follow the visual viewport's offset only while the keyboard is up: iOS reports stale
+    // offsets for a frame when the page behind gets pinned, which made the sheet jump on open.
+    const kbd = visualViewport.height < window.innerHeight - 80;
     s.height = `${Math.round(visualViewport.height)}px`;
-    s.top = `${Math.round(visualViewport.offsetTop)}px`;
+    s.top = kbd ? `${Math.round(visualViewport.offsetTop)}px` : '0px';
     if (chat.open && chat.tab === 'chat' && chat.pinned) setTimeout(() => { const b = $('#claudioBody'); b.scrollTop = b.scrollHeight; }, 260);
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(fit); };
