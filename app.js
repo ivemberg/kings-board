@@ -644,8 +644,9 @@ function codesBlock() {
   </div>`;
 }
 
+const APP_VERSION = 'v15';
 function foot() {
-  return `<p class="foot">Dati e immagini: <a href="${LINKS.hub}" target="_blank" rel="noopener">GTABase.com</a> · App personale non ufficiale, non affiliata a Rockstar Games.</p>`;
+  return `<p class="foot">Dati e immagini: <a href="${LINKS.hub}" target="_blank" rel="noopener">GTABase.com</a> · App personale non ufficiale, non affiliata a Rockstar Games. · ${APP_VERSION}</p>`;
 }
 
 /* ---------- cloud memory (GitHub) + PSN ---------- */
@@ -841,7 +842,7 @@ function cloudCard() {
 const CHAT_LABEL = 'claudio';
 const SEEN_KEY = 'kingsboard.claudioSeen';
 let KB = { tips: [] };
-const chat = { issue: null, comments: [], etag: null, page: 1, err: '', open: false, tab: 'chat', filter: null, sending: false, img: null, vid: null, blobs: {}, stick: true };
+const chat = { issue: null, comments: [], etag: null, page: 1, err: '', open: false, tab: 'chat', filter: null, sending: false, img: null, vid: null, openedAt: 0, blobs: {}, stick: true };
 const ABOUT = { mission: 'Missione', trophy: 'Trofeo', character: 'Personaggio', place: 'Luogo' };
 const isBot = (c) => c.user?.type === 'Bot';
 
@@ -1103,9 +1104,11 @@ function openClaudio(tab = 'chat', filter = null) {
   sheet.inert = false;
   sheet.removeAttribute('aria-hidden');
   lockPage(true);
+  chat.openedAt = performance.now();
   requestAnimationFrame(() => sheet.classList.add('open'));
   // Network refreshes re-render the chat: let the slide-in finish first.
   setTimeout(() => { if (chat.open) { chatLoad(); kbSync(); } }, 380);
+  setTimeout(() => window.dispatchEvent(new Event('claudio-fit')), 420);
 }
 function closeClaudio(fromHistory = false) {
   if (!chat.open) return;
@@ -1120,20 +1123,14 @@ function closeClaudio(fromHistory = false) {
   if (!fromHistory && history.state?.claudio) history.back();
 }
 window.addEventListener('popstate', () => closeClaudio(true));
-// iOS ignores overflow:hidden and scrolls the page behind the chat when the keyboard opens,
-// dragging the sheet around. Pinning the body leaves it nothing to scroll.
+// While the chat is open iOS may scroll the page behind it (e.g. to make room for the keyboard):
+// harmless under the sheet, but put the page back where it was on close. Pinning the body with
+// position:fixed instead made iOS pan the whole screen, leaving the sheet stranded above the keyboard.
 let lockedY = 0;
 function lockPage(on) {
-  const b = document.body.style;
-  if (on) {
-    lockedY = window.scrollY;
-    Object.assign(b, { position: 'fixed', top: `-${lockedY}px`, left: '0', right: '0' });
-    document.body.classList.add('sheet-open');
-  } else {
-    Object.assign(b, { position: '', top: '', left: '', right: '' });
-    document.body.classList.remove('sheet-open');
-    window.scrollTo(0, lockedY);
-  }
+  document.body.classList.toggle('sheet-open', on);
+  if (on) lockedY = window.scrollY;
+  else if (Math.abs(window.scrollY - lockedY) > 1) window.scrollTo(0, lockedY);
 }
 function shrinkImage(file) {
   return new Promise((resolve, reject) => {
@@ -1276,17 +1273,18 @@ if (window.visualViewport) {
   const fit = () => {
     raf = 0;
     const s = $('#claudioSheet').style;
-    // Follow the visual viewport's offset only while typing: iOS pans it to keep the field above the
-    // keyboard, but reports a stale offset for a frame when the page behind gets pinned on open.
-    // (window.innerHeight can't tell the keyboard is up: on iOS it shrinks along with it.)
-    const typing = document.activeElement === $('#claudioText');
+    // Cover exactly the visible area: iOS pans the visual viewport to keep the field above the
+    // keyboard. Right after opening it reports a stale offset for a frame (the page behind was just
+    // pinned), so the offset is ignored while the sheet slides in and re-read once it has landed.
+    const settling = performance.now() < chat.openedAt + 400;
     s.height = `${Math.round(visualViewport.height)}px`;
-    s.top = typing ? `${Math.round(visualViewport.offsetTop)}px` : '0px';
+    s.top = settling ? '0px' : `${Math.round(visualViewport.offsetTop)}px`;
     if (chat.open && chat.tab === 'chat' && chat.pinned) setTimeout(() => { const b = $('#claudioBody'); b.scrollTop = b.scrollHeight; }, 260);
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(fit); };
   visualViewport.addEventListener('resize', queue);
   visualViewport.addEventListener('scroll', queue);
+  window.addEventListener('claudio-fit', queue);
   // Focus changes can land after the viewport events, so check again once the keyboard settles.
   ['focus', 'blur'].forEach((ev) => $('#claudioText').addEventListener(ev, () => { queue(); setTimeout(queue, 350); }));
   fit();
